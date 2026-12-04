@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keremcan Ataş — Junior Full-Stack Developer (.NET)</title>
+  <meta name="description" content="Keremcan Ataş, C# ve ASP.NET Core odaklı Junior Full-Stack Developer portfolyosu." />
+  <meta name="author" content="Keremcan Ataş" />
+  <meta name="theme-color" content="#ececeb" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Keremcan Ataş — Junior Full-Stack Developer" />
+  <meta property="og:description" content="C#, ASP.NET Core, full-stack projeler ve yazılım geliştirme portfolyosu." />
+  <meta property="og:image" content="assets/images/avatar.png" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/png" href="assets/images/avatar.png" />
+
+  <!-- DM Sans (yevtam.com signature typography) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body data-view="home" data-theme="light" data-cursor="dot">
+  <!-- Console Boot Screen (Terminal intro) -->
+  <div id="console-intro" class="console-intro" aria-hidden="false" role="dialog" aria-modal="true" aria-label="Sistem başlatılıyor">
+    <div class="console-header">
+      <span class="console-title">KERELIAN TERMINAL v1.0</span>
+      <div class="console-controls">
+        <span class="dot dot--red"></span>
+        <span class="dot dot--yellow"></span>
+        <span class="dot dot--green"></span>
+      </div>
+    </div>
+    <div class="console-main">
+      <div class="console-window">
+        <div class="console-output" id="consoleOutput"></div>
+        <div class="console-input">
+          <span class="console-prompt">C:\Users\Keremcan &gt;</span>
+          <span class="console-caret" id="consoleCaret">_</span>
+        </div>
+      </div>
+    </div>
+    <div class="console-footer">
+      <span class="console-status" id="consoleStatus">Initializing kernel...</span>
+    </div>
+  </div>
+
+  <!-- Location & Weather Widget (Left side, home view only) -->
+  <div class="location-widget" id="locationWidget" aria-label="Konum ve hava durumu">
+    <div class="location-card">
+      <div class="location-header">
+        <span class="location-dot"></span>
+        <div class="location-texts">
+          <span class="location-city" id="locationCity">Konum belirleniyor...</span>
+          <span class="location-country" id="locationCountry"></span>
+        </div>
+      </div>
+      <div class="location-time" id="locationTime">--:--</div>
+      <div class="location-date" id="locationDate"></div>
+      <div class="location-weather">
+        <span class="weather-icon" id="weatherIcon">☁️</span>
+        <span class="weather-temp" id="weatherTemp">--°C</span>
+        <span class="weather-condition" id="weatherCondition">Güncelleniyor...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal 7px cursor dot -->
+  <div class="cursor-dot" data-cursor-dot aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Creative Network & Data-Packet Background Canvas -->
+    <canvas id="bgNetworkCanvas" class="bg-network-canvas" aria-hidden="true"></canvas>
+
+    <!-- GSAP SVG Curved Page Transition -->
+    <div class="page-transition" aria-hidden="true">
+      <svg class="page-transition__svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="grad-default" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0.1" stop-color="#e5e5e3" />
+            <stop offset="0.9" stop-color="#ffffff" />
+          </linearGradient>
+          <linearGradient id="grad-kartist" x1="8" y1="10" x2="92" y2="90" gradientUnits="userSpaceOnUse">
+            <stop offset="0.08" stop-color="#000000" />
+            <stop offset="0.5" stop-color="#1a1a1a" />
+            <stop offset="0.92" stop-color="#FFD700" />
+          </linearGradient>
+          <linearGradient id="grad-ritma" x1="10" y1="8" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0.06" stop-color="#22c55e" />
+            <stop offset="0.5" stop-color="#16a34a" />
+            <stop offset="0.94" stop-color="#059669" />
+          </linearGradient>
+          <linearGradient id="grad-menzilim" x1="10" y1="10" x2="92" y2="92" gradientUnits="userSpaceOnUse">
+            <stop offset="0.06" stop-color="#fbcfe8" />
+            <stop offset="0.52" stop-color="#f9a8d4" />
+            <stop offset="0.94" stop-color="#ec4899" />
+          </linearGradient>
+          <linearGradient id="grad-smartorganizer" x1="8" y1="12" x2="92" y2="88" gradientUnits="userSpaceOnUse">
+            <stop offset="0.08" stop-color="#ec4899" />
+            <stop offset="0.5" stop-color="#f472b6" />
+            <stop offset="0.92" stop-color="#f0abfc" />
+          </linearGradient>
+          <linearGradient id="grad-about" x1="8" y1="10" x2="92" y2="90" gradientUnits="userSpaceOnUse">
+            <stop offset="0.06" stop-color="#1a1a1a" />
+            <stop offset="0.5" stop-color="#FFD700" />
+            <stop offset="0.94" stop-color="#FBBF24" />
+          </linearGradient>
+        </defs>
+        <path
+          class="page-transition__path"
+          fill="url(#grad-default)"
+          d="M 0 100 V 100 Q 50 100 100 100 V 100 z"
+        ></path>
+      </svg>
+    </div>
+
+    <!-- Top-Right Site Switcher (Theme + Audio + Lang + About) -->
+    <header class="page-header">
+      <div class="site-switcher" aria-label="Site controls">
+        <button class="site-switcher__button site-switcher__theme" type="button" data-theme-toggle aria-label="Toggle theme" aria-pressed="false">
+          <svg class="site-switcher__icon site-switcher__icon--sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="M18 12a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" clip-rule="evenodd"/>
+            <path fill="currentColor" d="M17 6.038a1 1 0 1 1 2 0v3a1 1 0 0 1-2 0v-3ZM24.244 7.742a1 1 0 1 1 1.618 1.176L24.1 11.345a1 1 0 1 1-1.618-1.176l1.763-2.427ZM29.104 13.379a1 1 0 0 1 .618 1.902l-2.854.927a1 1 0 1 1-.618-1.902l2.854-.927ZM29.722 20.795a1 1 0 0 1-.619 1.902l-2.853-.927a1 1 0 1 1 .618-1.902l2.854.927ZM25.862 27.159a1 1 0 0 1-1.618 1.175l-1.763-2.427a1 1 0 1 1 1.618-1.175l1.763 2.427ZM19 30.038a1 1 0 0 1-2 0v-3a1 1 0 1 1 2 0v3ZM11.755 28.334a1 1 0 0 1-1.618-1.175l1.764-2.427a1 1 0 1 1 1.618 1.175l-1.764 2.427ZM6.896 22.697a1 1 0 1 1-.618-1.902l2.853-.927a1 1 0 1 1 .618 1.902l-2.853.927ZM6.278 15.28a1 1 0 1 1 .618-1.901l2.853.927a1 1 0 1 1-.618 1.902l-2.853-.927ZM10.137 8.918a1 1 0 0 1 1.618-1.176l1.764 2.427a1 1 0 0 1-1.618 1.176l-1.764-2.427Z"/>
+          </svg>
+          <svg class="site-switcher__icon site-switcher__icon--moon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36" aria-hidden="true">
+            <path fill="currentColor" d="M12.5 8.473a10.968 10.968 0 0 1 8.785-.97 7.435 7.435 0 0 0-3.737 4.672l-.09.373A7.454 7.454 0 0 0 28.732 20.4a10.97 10.97 0 0 1-5.232 7.125l-.497.27c-5.014 2.566-11.175.916-14.234-3.813l-.295-.483C5.53 18.403 7.13 11.93 12.017 8.77l.483-.297Zm4.234.616a8.946 8.946 0 0 0-2.805.883l-.429.234A9 9 0 0 0 10.206 22.5l.241.395A9 9 0 0 0 22.5 25.794l.416-.255a8.94 8.94 0 0 0 2.167-1.99 9.433 9.433 0 0 1-2.782-.313c-5.043-1.352-8.036-6.535-6.686-11.578l.147-.491c.242-.745.573-1.44.972-2.078Z"/>
+          </svg>
+        </button>
+
+        <div class="site-switcher__audio" data-site-audio>
+          <button class="site-switcher__button site-switcher__play" type="button" data-site-audio-toggle aria-label="Ambient audio" aria-pressed="false">
+            <svg class="site-switcher__play-icon site-switcher__play-icon--play" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 5.8c0-.93 1.02-1.5 1.81-1.03l5.74 3.44c.76.46.76 1.58 0 2.04L9.31 13.7c-.79.47-1.81-.1-1.81-1.03V5.8Z" fill="currentColor"/>
+            </svg>
+            <svg class="site-switcher__play-icon site-switcher__play-icon--pause" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M6.8 5.4a.8.8 0 0 1 .8-.8h1.2a.8.8 0 0 1 .8.8v9.2a.8.8 0 0 1-.8.8H7.6a.8.8 0 0 1-.8-.8V5.4Zm4.6 0a.8.8 0 0 1 .8-.8h1.2a.8.8 0 0 1 .8.8v9.2a.8.8 0 0 1-.8.8h-1.2a.8.8 0 0 1-.8-.8V5.4Z" fill="currentColor"/>
+            </svg>
+          </button>
+          <div class="site-switcher__progress" aria-hidden="true">
+            <div class="site-switcher__progress-track">
+              <div class="site-switcher__progress-fill" data-site-audio-progress-fill></div>
+            </div>
+          </div>
+        </div>
+
+        <button class="site-switcher__button site-switcher__lang" type="button" data-lang-toggle aria-label="Switch language">
+          <span class="site-switcher__label" id="langLabel">TR</span>
+        </button>
+
+        <button class="site-switcher__button site-switcher__about" type="button" data-view-toggle="profile">
+          <span class="site-switcher__label" data-i18n="switcher.about">hakkımda</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW (SINGLE SCREEN) -->
+    <main class="hero" id="home-view">
+      <div class="hero__content">
+        <div class="hero__identity">
+          <div class="hero__avatar-stack" id="avatarStack" role="button" tabindex="0" aria-label="Keremcan Ataş">
+            <div class="hero__avatar-frame">
+              <img class="hero__avatar-img" src="assets/images/avatar.png" alt="Keremcan Ataş" width="160" height="160" />
+              <span class="hero__avatar-ring" title="Available"></span>
+            </div>
+            <div class="avatar-bubble" id="avatarBubble">
+              <div class="avatar-bubble__content">
+                <span class="avatar-bubble__text" id="avatarBubbleText">Selam!</span>
+                <div class="avatar-bubble__tail"></div>
+              </div>
+            </div>
+          </div>
+          <p class="hero__name">Keremcan Ataş</p>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__line hero__line--with-stack">
+            <span class="hero__line-copy" data-i18n="hero.word1">Junior</span>
+            <span
+              class="hero__stack-slot"
+              data-stack-burst-trigger
+              role="button"
+              tabindex="0"
+              aria-label="Teknolojileri göster"
+            >
+              <!-- Stack Layers Icon (like yevtam.com) -->
+              <svg class="hero__stack-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="4" width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.5"/>
+                <path d="M24 13L35 19L24 25L13 19L24 13Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+                <path d="M13 24L24 30L35 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M13 29L24 35L35 29" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="hero__line-copy" data-i18n="hero.word2">Full-Stack</span>
+          </span>
+          <span class="hero__line" data-i18n="hero.line2">&amp; .NET Developer</span>
+        </h1>
+
+        <p class="hero__sub" data-i18n="hero.sub">
+          Çayırova, Kocaeli · C# &amp; ASP.NET Core ile üretiyor, öğreniyor ve geliştiriyorum.
+        </p>
+
+        <!-- Mobile App Grid (visible on small screens, just like yevtam.com) -->
+        <div class="hero__mobile-apps" aria-label="Projeler ve Linkler">
+          <button class="hero__mobile-app" type="button" data-view-toggle="kartist">
+            <span class="app-squircle app-squircle--real">
+              <img src="assets/icons/kartist.svg" alt="Kartist" />
+            </span>
+            <span class="hero__mobile-app-label">Kartist</span>
+          </button>
+          <button class="hero__mobile-app" type="button" data-view-toggle="ritma">
+            <span class="app-squircle app-squircle--real">
+              <img src="assets/icons/ritma.svg" alt="Ritma" />
+            </span>
+            <span class="hero__mobile-app-label">Ritma</span>
+          </button>
+          <button class="hero__mobile-app" type="button" data-view-toggle="menzilim">
+            <span class="app-squircle app-squircle--real">
+              <img src="assets/icons/menzilim.svg" alt="MENZİLİM" />
+            </span>
+            <span class="hero__mobile-app-label">MENZİLİM</span>
+          </button>
+          <button class="hero__mobile-app" type="button" data-view-toggle="smartorganizer">
+            <span class="app-squircle app-squircle--efe">
+              <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><path d="M5 9.5A2.5 2.5 0 0 1 7.5 7h5l2.2 2.5h9.8A2.5 2.5 0 0 1 27 12v10.5A2.5 2.5 0 0 1 24.5 25h-17A2.5 2.5 0 0 1 5 22.5v-13z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M11 16h10M11 20h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="hero__mobile-app-label">SmartOrganizer</span>
+          </button>
+          <a class="hero__mobile-app" href="https://github.com/Keremcanatass-58" target="_blank" rel="noreferrer noopener">
+            <span class="app-squircle app-squircle--github">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            </span>
+            <span class="hero__mobile-app-label">GitHub</span>
+          </a>
+          <a class="hero__mobile-app" href="https://www.linkedin.com/in/keremcan-atas" target="_blank" rel="noreferrer noopener">
+            <span class="app-squircle app-squircle--linkedin">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+            </span>
+            <span class="hero__mobile-app-label">LinkedIn</span>
+          </a>
+          <a class="hero__mobile-app" href="mailto:keremcanatass13@gmail.com">
+            <span class="app-squircle app-squircle--gmail">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path fill="#4285F4" d="M2 6.5V18c0 1.1.9 2 2 2h3V11.2L2 7.5V6.5z"/><path fill="#34A853" d="M17 20h3c1.1 0 2-.9 2-2V6.5v1l-5 3.7V20z"/><path fill="#FBBC05" d="M17 11.2l5-3.7V6c0-1.5-1.7-2.4-2.9-1.5L17 6.1v5.1z"/><path fill="#EA4335" d="M7 11.2V6.1L12 9.8l5-3.7v5.1L12 15l-5-3.8z"/><path fill="#C5221F" d="M2 6v1.5l5 3.7V6.1L4.9 4.5C3.7 3.6 2 4.5 2 6z"/></svg>
+            </span>
+            <span class="hero__mobile-app-label">Gmail</span>
+          </a>
+          <button class="hero__mobile-app" type="button" data-view-toggle="about">
+            <span class="app-squircle app-squircle--about">
+              <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="7" y="5" width="18" height="22" rx="3" fill="#fff" fill-opacity=".94"/><path d="M11 11h10M11 15.5h10M11 20h6" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <span class="hero__mobile-app-label" data-i18n="switcher.about">Hakkımda</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Skill Burst Layer (triggered by clicking/hovering the stack icon) -->
+      <div class="hero__skill-burst" data-skill-burst aria-hidden="true"></div>
+    </main>
+
+    <!-- PROJECT / ABOUT FULL-SCREEN VIEW -->
+    <section class="project-screen" id="project-screen" aria-hidden="true">
+      <button class="project-screen__back project-screen__back--fixed" type="button" data-view-toggle="home" aria-label="Back to home">
+        <svg class="project-screen__back-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M11.875 4.375 6.25 10l5.625 5.625" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+        </svg>
+        <span class="project-screen__back-label" data-i18n="nav.back">Geri</span>
+      </button>
+
+      <div class="project-screen__inner" id="projectScreenInner">
+        <!-- Rendered dynamically by main.js -->
+      </div>
+    </section>
+
+    <!-- BOTTOM LIQUID-GLASS MACOS DOCK (Desktop) -->
+    <nav class="dock-wrap" aria-label="Portfolio Dock">
+      <div class="dock" id="dock">
+        <button class="dock__item" type="button" data-view-toggle="kartist" data-label="Kartist">
+          <span class="app-squircle app-squircle--real">
+            <img src="assets/icons/kartist.svg" alt="Kartist" />
+          </span>
+        </button>
+        <button class="dock__item" type="button" data-view-toggle="ritma" data-label="Ritma">
+          <span class="app-squircle app-squircle--real">
+            <img src="assets/icons/ritma.svg" alt="Ritma" />
+          </span>
+        </button>
+        <button class="dock__item" type="button" data-view-toggle="menzilim" data-label="MENZİLİM">
+          <span class="app-squircle app-squircle--real">
+            <img src="assets/icons/menzilim.svg" alt="MENZİLİM" />
+          </span>
+        </button>
+        <button class="dock__item" type="button" data-view-toggle="smartorganizer" data-label="SmartOrganizer">
+          <span class="app-squircle app-squircle--efe">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none"><path d="M5 9.5A2.5 2.5 0 0 1 7.5 7h5l2.2 2.5h9.8A2.5 2.5 0 0 1 27 12v10.5A2.5 2.5 0 0 1 24.5 25h-17A2.5 2.5 0 0 1 5 22.5v-13z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M11 16h10M11 20h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+
+        <span class="dock__separator" aria-hidden="true"></span>
+
+        <button class="dock__item" type="button" data-view-toggle="about" data-label="CV / Hakkımda">
+          <span class="app-squircle app-squircle--about">
+            <svg viewBox="0 0 32 32" width="26" height="26" fill="none"><rect x="7" y="5" width="18" height="22" rx="3" fill="#fff" fill-opacity=".94"/><path d="M11 11h10M11 15.5h10M11 20h6" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <a class="dock__item" href="https://github.com/Keremcanatass-58" target="_blank" rel="noreferrer noopener" data-label="GitHub">
+          <span class="app-squircle app-squircle--github">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="#ffffff"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+          </span>
+        </a>
+        <a class="dock__item" href="https://www.linkedin.com/in/keremcan-atas" target="_blank" rel="noreferrer noopener" data-label="LinkedIn">
+          <span class="app-squircle app-squircle--linkedin">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="#ffffff"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          </span>
+        </a>
+        <a class="dock__item" href="mailto:keremcanatass13@gmail.com" data-label="Gmail">
+          <span class="app-squircle app-squircle--gmail">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#4285F4" d="M2 6.5V18c0 1.1.9 2 2 2h3V11.2L2 7.5V6.5z"/><path fill="#34A853" d="M17 20h3c1.1 0 2-.9 2-2V6.5v1l-5 3.7V20z"/><path fill="#FBBC05" d="M17 11.2l5-3.7V6c0-1.5-1.7-2.4-2.9-1.5L17 6.1v5.1z"/><path fill="#EA4335" d="M7 11.2V6.1L12 9.8l5-3.7v5.1L12 15l-5-3.8z"/><path fill="#C5221F" d="M2 6v1.5l5 3.7V6.1L4.9 4.5C3.7 3.6 2 4.5 2 6z"/></svg>
+          </span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Chatbot -->
+  <div class="chatbot" id="chatbot" aria-label="Asistan sohbet">
+    <button class="chatbot__toggle" id="chatbotToggle" type="button" aria-label="Sohbeti aç/kapat" aria-expanded="false">
+      <span class="chatbot__icon">💬</span>
+      <span class="chatbot__badge" id="chatbotBadge" aria-hidden="true">0</span>
+    </button>
+    <div class="chatbot__window" id="chatbotWindow" hidden>
+      <div class="chatbot__header">
+        <span class="chatbot__title" id="chatbotTitle">Asistan</span>
+        <button class="chatbot__close" id="chatbotClose" type="button" aria-label="Kapat">×</button>
+      </div>
+      <div class="chatbot__messages" id="chatbotMessages"></div>
+      <div class="chatbot__input">
+        <input type="text" id="chatbotInput" placeholder="Mesajınızı yazın..." autocomplete="off" />
+        <button class="chatbot__send" id="chatbotSend" type="button" aria-label="Gönder">➤</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spotify Widget (Right side, toggleable) -->
+  <div class="spotify-widget" id="spotifyWidget" aria-label="Spotify Türkiye Top 50">
+    <button class="spotify__toggle" id="spotifyToggle" type="button" aria-label="Spotify listesini aç/kapat">
+      <span class="spotify__icon">🎵</span>
+    </button>
+    <div class="spotify__panel" id="spotifyPanel" hidden>
+      <button class="spotify__close" id="spotifyClose" type="button" aria-label="Kapat">×</button>
+      <h3 class="spotify__title" id="spotifyTitle">Türkiye'de En Çok Dinlenen</h3>
+      <iframe
+        class="spotify__embed"
+        src="https://open.spotify.com/embed/playlist/37i9dQZEVXbJARRcHjHcAr?utm_source=generator"
+        width="100%"
+        height="380"
+        frameborder="0"
+        allowtransparency="true"
+        allow="encrypted-media"
+        loading="lazy">
+      </iframe>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
