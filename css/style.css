@@ -3967,3 +3967,100 @@ body[data-special-effect="matrix"] .site-switcher {
   border-color: rgba(34, 197, 94, 0.36);
   box-shadow: 0 12px 34px rgba(34, 197, 94, 0.14);
 }
+
+/* =========================================================
+   RICH SPECIAL-DAY SVG GARLANDS, LIGHTS, HUD & DECOR
+   ========================================================= */
+.special-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+body:not([data-view="home"]) .special-decor {
+  opacity: 0.35;
+}
+
+.special-garland,
+.special-bunting {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 44px;
+}
+
+.fairy-bulb {
+  animation: fairyTwinkle 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes fairyTwinkle {
+  0% { opacity: 0.45; filter: brightness(0.85); }
+  100% { opacity: 1; filter: brightness(1.35); }
+}
+
+.special-bunting {
+  height: 26px;
+  animation: buntingSway 4s ease-in-out infinite alternate;
+  transform-origin: top center;
+}
+
+@keyframes buntingSway {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(2px); }
+}
+
+/* Frosted snow cap shimmer on Dock for New Year */
+body[data-special-theme="newyear"] .dock::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(224, 242, 254, 0.85), rgba(251, 191, 36, 0.75), rgba(224, 242, 254, 0.85), transparent);
+  pointer-events: none;
+}
+
+/* Cyber / Programmers HUD Corners & Scanline */
+.special-hud-corners span {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border-color: var(--stack-accent);
+  border-style: solid;
+  opacity: 0.5;
+}
+.special-hud-corners span:nth-child(1) { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+.special-hud-corners span:nth-child(2) { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+.special-hud-corners span:nth-child(3) { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+.special-hud-corners span:nth-child(4) { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+.special-scanline {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--stack-accent), transparent);
+  opacity: 0.3;
+  animation: hudScan 5s linear infinite;
+}
+
+@keyframes hudScan {
+  0% { top: -4px; }
+  100% { top: 100vh; }
+}
+
+/* 10 Kasım Remembrance Ribbon */
+.special-respect-ribbon {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 140px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #64748b, #0f172a, #64748b, transparent);
+}

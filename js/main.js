@@ -2029,75 +2029,109 @@
     sparks = [];
 
     if (effect === 'snowfall') {
-      const count = isMobile ? 36 : 64;
+      const count = isMobile ? 38 : 68;
       for (let i = 0; i < count; i++) {
         items.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 1.4 + Math.random() * 2.8,
-          vy: 0.45 + Math.random() * 1.1,
+          r: i % 3 === 0 ? (4 + Math.random() * 4.5) : (1.5 + Math.random() * 2.5),
+          crystal: i % 3 === 0,
+          vy: 0.45 + Math.random() * 1.15,
           vx: (Math.random() - 0.5) * 0.4,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.015,
           phase: Math.random() * Math.PI * 2,
           alpha: 0.35 + Math.random() * 0.55,
-          gold: i % 6 === 0
+          gold: i % 7 === 0
         });
       }
     } else if (effect === 'matrix') {
-      const cols = Math.floor(w / (isMobile ? 28 : 24));
+      const cols = Math.floor(w / (isMobile ? 28 : 22));
+      const chars = '01ABCDEF<>/#$';
       for (let i = 0; i < cols; i++) {
         items.push({
-          x: i * (isMobile ? 28 : 24) + 8,
+          x: i * (isMobile ? 28 : 22) + 8,
           y: Math.random() * h,
-          vy: 1.1 + Math.random() * 1.8,
-          char: Math.random() > 0.5 ? '1' : '0',
-          alpha: 0.14 + Math.random() * 0.22
+          vy: 1.5 + Math.random() * 2.2,
+          trail: Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]),
+          alpha: 0.16 + Math.random() * 0.24
         });
       }
     } else if (effect === 'petals' || effect === 'respect') {
-      const count = isMobile ? 22 : 38;
+      const count = isMobile ? 24 : 42;
       for (let i = 0; i < count; i++) {
         items.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          size: 3 + Math.random() * 4.5,
-          vy: effect === 'respect' ? (0.35 + Math.random() * 0.6) : -(0.45 + Math.random() * 0.75),
+          size: 4 + Math.random() * 5,
+          isHeart: effect === 'petals' && i % 3 === 0,
+          vy: effect === 'respect' ? (0.35 + Math.random() * 0.6) : -(0.45 + Math.random() * 0.8),
           phase: Math.random() * Math.PI * 2,
           rot: Math.random() * Math.PI * 2,
-          alpha: 0.25 + Math.random() * 0.45
+          alpha: 0.28 + Math.random() * 0.48
         });
       }
     } else if (effect === 'fireflies' || effect === 'embers') {
-      const count = isMobile ? 26 : 44;
+      const count = isMobile ? 28 : 48;
       for (let i = 0; i < count; i++) {
         items.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: 1.5 + Math.random() * 2.6,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: effect === 'embers' ? -(0.5 + Math.random() * 1.1) : (Math.random() - 0.5) * 0.45,
+          r: 2 + Math.random() * 3.2,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: effect === 'embers' ? -(0.6 + Math.random() * 1.3) : (Math.random() - 0.5) * 0.5,
           phase: Math.random() * Math.PI * 2,
-          alpha: 0.3 + Math.random() * 0.55
+          alpha: 0.35 + Math.random() * 0.55
         });
       }
     }
   }
 
-  function spawnFirework() {
-    const cx = w * (0.15 + Math.random() * 0.7);
-    const cy = h * (0.15 + Math.random() * 0.35);
-    const colors = ['#ef4444', '#fbbf24', '#ffffff', '#f43f5e'];
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    const count = w < 720 ? 18 : 28;
+  function drawSnowflake(x, y, r, rot, alpha, isDark) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.strokeStyle = isDark ? `rgba(224, 242, 254, ${alpha})` : `rgba(56, 189, 248, ${alpha * 0.85})`;
+    ctx.lineWidth = 1.1;
+    for (let i = 0; i < 6; i++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(0, -r);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(-r * 0.28, -r * 0.78);
+      ctx.moveTo(0, -r * 0.55);
+      ctx.lineTo(r * 0.28, -r * 0.78);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function spawnFireworkRocket() {
+    fireworks.push({
+      x: w * (0.15 + Math.random() * 0.7),
+      y: h + 10,
+      targetY: h * (0.14 + Math.random() * 0.28),
+      vy: -(4.2 + Math.random() * 2.4),
+      vx: (Math.random() - 0.5) * 0.9,
+      color: ['#ef4444', '#fbbf24', '#ffffff', '#f43f5e'][Math.floor(Math.random() * 4)]
+    });
+  }
+
+  function explodeFirework(cx, cy, color) {
+    const count = w < 720 ? 22 : 36;
     for (let i = 0; i < count; i++) {
-      const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
-      const speed = 1.1 + Math.random() * 2.4;
+      const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.18;
+      const speed = 1.2 + Math.random() * 3.0;
       sparks.push({
         x: cx,
         y: cy,
+        px: cx,
+        py: cy,
         vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         life: 1,
-        decay: 0.015 + Math.random() * 0.012,
+        decay: 0.013 + Math.random() * 0.012,
         color
       });
     }
@@ -2112,54 +2146,75 @@
       items.forEach((p) => {
         p.y += p.vy;
         p.x += p.vx + Math.sin(ms * 0.001 + p.phase) * 0.35;
-        if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
-        if (p.x > w + 10) p.x = -10;
-        if (p.x < -10) p.x = w + 10;
+        p.rot += p.vrot;
+        if (p.y > h + 14) { p.y = -14; p.x = Math.random() * w; }
+        if (p.x > w + 14) p.x = -14;
+        if (p.x < -14) p.x = w + 14;
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        if (p.gold) {
-          ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+        if (p.crystal) {
+          drawSnowflake(p.x, p.y, p.r, p.rot, p.alpha, isDark);
         } else {
-          ctx.fillStyle = isDark
-            ? `rgba(224, 242, 254, ${p.alpha})`
-            : `rgba(56, 189, 248, ${p.alpha * 0.75})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.gold
+            ? `rgba(251, 191, 36, ${p.alpha})`
+            : (isDark ? `rgba(224, 242, 254, ${p.alpha})` : `rgba(56, 189, 248, ${p.alpha * 0.72})`);
+          ctx.fill();
         }
-        ctx.fill();
       });
     } else if (currentEffect === 'matrix') {
       ctx.font = '600 12px Consolas, monospace';
       const accent = getComputedStyle(document.documentElement).getPropertyValue('--stack-accent').trim() || '#22c55e';
       items.forEach((col) => {
         col.y += col.vy;
-        if (col.y > h + 20) {
+        if (col.y > h + 90) {
           col.y = -20;
-          col.char = Math.random() > 0.5 ? '1' : '0';
         }
-        ctx.globalAlpha = col.alpha;
-        ctx.fillStyle = accent;
-        ctx.fillText(col.char, col.x, col.y);
+        col.trail.forEach((ch, idx) => {
+          const cy = col.y - idx * 14;
+          if (cy < -14 || cy > h + 14) return;
+          ctx.globalAlpha = idx === 0 ? col.alpha * 1.8 : col.alpha * (1 - idx / col.trail.length);
+          ctx.fillStyle = idx === 0 ? '#ffffff' : accent;
+          ctx.fillText(ch, col.x, cy);
+        });
       });
       ctx.globalAlpha = 1;
     } else if (currentEffect === 'fireworks') {
-      if (Math.random() < 0.032 && sparks.length < 140) {
-        spawnFirework();
+      if (Math.random() < 0.035 && fireworks.length < 3 && sparks.length < 150) {
+        spawnFireworkRocket();
+      }
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.x += fw.vx;
+        fw.y += fw.vy;
+        ctx.fillStyle = fw.color;
+        ctx.beginPath();
+        ctx.arc(fw.x, fw.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        if (fw.y <= fw.targetY) {
+          explodeFirework(fw.x, fw.y, fw.color);
+          fireworks.splice(i, 1);
+        }
       }
       for (let i = sparks.length - 1; i >= 0; i--) {
         const s = sparks[i];
+        s.px = s.x;
+        s.py = s.y;
         s.x += s.vx;
         s.y += s.vy;
-        s.vy += 0.028;
+        s.vy += 0.032;
         s.life -= s.decay;
         if (s.life <= 0) {
           sparks.splice(i, 1);
           continue;
         }
-        ctx.globalAlpha = s.life * 0.85;
-        ctx.fillStyle = s.color;
+        ctx.globalAlpha = s.life * 0.9;
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 1.8;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.moveTo(s.px, s.py);
+        ctx.lineTo(s.x, s.y);
+        ctx.stroke();
       }
       ctx.globalAlpha = 1;
     } else if (currentEffect === 'petals' || currentEffect === 'respect') {
@@ -2174,11 +2229,20 @@
         if (p.vy > 0 && p.y > h + 15) { p.y = -15; p.x = Math.random() * w; }
         ctx.save();
         ctx.translate(p.x, p.y);
-        ctx.rotate(p.rot);
         ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.isHeart) {
+          const s = p.size * 0.85;
+          ctx.beginPath();
+          ctx.moveTo(0, s * 0.4);
+          ctx.bezierCurveTo(s * 0.6, -s * 0.4, s * 1.4, s * 0.3, 0, s * 1.2);
+          ctx.bezierCurveTo(-s * 1.4, s * 0.3, -s * 0.6, -s * 0.4, 0, s * 0.4);
+          ctx.fill();
+        } else {
+          ctx.rotate(p.rot);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
         ctx.restore();
       });
     } else if (currentEffect === 'fireflies' || currentEffect === 'embers') {
@@ -2191,9 +2255,12 @@
         if (p.x < -10) p.x = w + 10;
         if (p.x > w + 10) p.x = -10;
         const glow = p.alpha * (0.55 + 0.45 * Math.sin(ms * 0.003 + p.phase));
-        ctx.fillStyle = `rgba(${color}, ${glow})`;
+        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
+        grad.addColorStop(0, `rgba(${color}, ${glow})`);
+        grad.addColorStop(1, `rgba(${color}, 0)`);
+        ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
         ctx.fill();
       });
     }
@@ -2217,6 +2284,39 @@
   let badgeEl = null;
   let activeInfo = null;
 
+  const decorEl = document.getElementById('specialDecor');
+
+  function renderSpecialDecor(theme) {
+    if (!decorEl) return;
+    if (theme.effect === 'snowfall') {
+      const bulbs = Array.from({ length: 18 }, (_, i) => {
+        const x = (i + 0.5) * (100 / 18);
+        const y = 10 + Math.sin((i / 17) * Math.PI) * 14 + (i % 2) * 4;
+        const colors = ['#fbbf24', '#ef4444', '#38bdf8', '#22c55e'];
+        const c = colors[i % colors.length];
+        return `<g class="fairy-bulb" style="animation-delay:${(i * 0.18).toFixed(2)}s"><line x1="${x}%" y1="0" x2="${x}%" y2="${y}" stroke="rgba(255,255,255,0.25)" stroke-width="1"/><circle cx="${x}%" cy="${y}" r="4.2" fill="${c}"/><circle cx="${x}%" cy="${y}" r="9" fill="${c}" opacity="0.25"/></g>`;
+      }).join('');
+      decorEl.innerHTML = `<svg class="special-garland" viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0,4 Q300,26 600,8 T1200,12" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>${bulbs}</svg>`;
+    } else if (theme.effect === 'fireworks') {
+      const flags = Array.from({ length: 16 }, (_, i) => {
+        const x1 = i * 75;
+        const xm = x1 + 37.5;
+        const x2 = x1 + 75;
+        const c = i % 2 === 0 ? '#e11d48' : '#ffffff';
+        return `<polygon points="${x1},0 ${x2},0 ${xm},24" fill="${c}" opacity="0.82"/>`;
+      }).join('');
+      decorEl.innerHTML = `<svg class="special-bunting" viewBox="0 0 1200 32" preserveAspectRatio="none">${flags}</svg>`;
+    } else if (theme.effect === 'matrix') {
+      decorEl.innerHTML = `<div class="special-hud-corners"><span></span><span></span><span></span><span></span></div><div class="special-scanline"></div>`;
+    } else if (theme.effect === 'embers') {
+      decorEl.innerHTML = `<div class="special-halloween-glow"></div>`;
+    } else if (theme.effect === 'respect') {
+      decorEl.innerHTML = `<div class="special-respect-ribbon" title="10 Kasım"></div>`;
+    } else {
+      decorEl.innerHTML = '';
+    }
+  }
+
   function applySpecialTheme(info) {
     activeInfo = info;
     const { theme, daysUntil, isExact } = info;
@@ -2227,6 +2327,7 @@
     document.body.setAttribute('data-special-theme', theme.id);
     document.body.setAttribute('data-special-effect', theme.effect);
 
+    renderSpecialDecor(theme);
     startEffect(theme.effect);
 
     const lang = localStorage.getItem('portfolio_lang') || document.documentElement.lang || 'tr';
