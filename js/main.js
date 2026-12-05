@@ -1941,3 +1941,102 @@
   // İlk yükleme
   refreshTexts();
 })();
+
+// =========================================================
+// SPECIAL DAYS & CULTURAL THEMES ENGINE (TR & WORLD)
+// =========================================================
+(function initSpecialDaysTheme() {
+  const SPECIAL_THEMES = [
+    { id: 'newyear', month: 1, day: 1, accent: '#f59e0b', glow: 'rgba(245, 158, 11, 0.14)', tr: 'Mutlu Yıllar!', en: 'Happy New Year!', icon: '✨' },
+    { id: 'valentines', month: 2, day: 14, accent: '#ec4899', glow: 'rgba(236, 72, 153, 0.14)', tr: '14 Şubat Sevgililer Günü', en: "Happy Valentine's Day", icon: '💖' },
+    { id: 'womensday', month: 3, day: 8, accent: '#a855f7', glow: 'rgba(168, 85, 247, 0.14)', tr: '8 Mart Dünya Kadınlar Günü', en: "International Women's Day", icon: '💜' },
+    { id: 'canakkale', month: 3, day: 18, accent: '#991b1b', glow: 'rgba(153, 27, 27, 0.15)', tr: '18 Mart Çanakkale Zaferi', en: 'March 18 Çanakkale Victory', icon: '🇹🇷' },
+    { id: 'earthday', month: 4, day: 22, accent: '#10b981', glow: 'rgba(16, 185, 129, 0.14)', tr: '22 Nisan Dünya Günü', en: 'Earth Day', icon: '🌍' },
+    { id: '23nisan', month: 4, day: 23, accent: '#ef4444', glow: 'rgba(239, 68, 68, 0.15)', tr: '23 Nisan Ulusal Egemenlik ve Çocuk Bayramı', en: 'April 23 National Sovereignty & Children’s Day', icon: '🇹🇷' },
+    { id: '1mayis', month: 5, day: 1, accent: '#f97316', glow: 'rgba(249, 115, 22, 0.14)', tr: '1 Mayıs Emek ve Dayanışma Günü', en: 'International Workers’ Day', icon: '🛠️' },
+    { id: '19mayis', month: 5, day: 19, accent: '#dc2626', glow: 'rgba(220, 38, 38, 0.15)', tr: '19 Mayıs Gençlik ve Spor Bayramı', en: 'May 19 Youth & Sports Day', icon: '🇹🇷' },
+    { id: '30agustos', month: 8, day: 30, accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.16)', tr: '30 Ağustos Zafer Bayramı', en: 'August 30 Victory Day', icon: '🇹🇷' },
+    { id: 'programmers', dayOfYear: 256, accent: '#22c55e', glow: 'rgba(34, 197, 94, 0.15)', tr: '256. Gün · Programcılar Günü', en: 'Day 256 · Programmers’ Day', icon: '💻' },
+    { id: '29ekim', month: 10, day: 29, accent: '#e11d48', glow: 'rgba(225, 29, 72, 0.16)', tr: '29 Ekim Cumhuriyet Bayramı', en: 'October 29 Republic Day', icon: '🇹🇷' },
+    { id: 'halloween', month: 10, day: 31, accent: '#f97316', glow: 'rgba(249, 115, 22, 0.16)', tr: '31 Ekim Cadılar Bayramı', en: 'Halloween', icon: '🎃' },
+    { id: '10kasim', month: 11, day: 10, accent: '#64748b', glow: 'rgba(100, 116, 139, 0.12)', tr: '10 Kasım · Saygı ve Özlemle', en: 'November 10 · In Memory of Atatürk', icon: '🖤' },
+    { id: 'teachers', month: 11, day: 24, accent: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.14)', tr: '24 Kasım Öğretmenler Günü', en: 'Teachers’ Day', icon: '📚' },
+    { id: 'cyber', month: 11, day: 30, accent: '#06b6d4', glow: 'rgba(6, 182, 212, 0.16)', tr: '30 Kasım Dünya Siber Güvenlik Günü', en: 'Computer Security Day', icon: '🛡️' },
+    { id: 'winter', month: 12, day: 25, accent: '#14b8a6', glow: 'rgba(20, 184, 166, 0.15)', tr: 'Mutlu Kış & Yeni Yıl Sezonu', en: 'Happy Holidays', icon: '❄️' }
+  ];
+
+  function getDayOfYear(date) {
+    const start = new Date(date.getFullYear(), 0, 0);
+    const diff = date - start;
+    return Math.floor(diff / (1000 * 60 * 60 * 24));
+  }
+
+  function findActiveTheme(overrideId) {
+    if (overrideId) {
+      return SPECIAL_THEMES.find((t) => t.id === overrideId) || null;
+    }
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    const doy = getDayOfYear(now);
+    return SPECIAL_THEMES.find((t) => (t.month === m && t.day === d) || (t.dayOfYear && t.dayOfYear === doy)) || null;
+  }
+
+  let badgeEl = null;
+
+  function applySpecialTheme(theme) {
+    const root = document.documentElement;
+    if (!theme) {
+      root.style.removeProperty('--stack-accent');
+      root.style.removeProperty('--special-glow');
+      document.body.removeAttribute('data-special-theme');
+      if (badgeEl) badgeEl.remove();
+      badgeEl = null;
+      return;
+    }
+
+    root.style.setProperty('--stack-accent', theme.accent);
+    root.style.setProperty('--special-glow', theme.glow);
+    document.body.setAttribute('data-special-theme', theme.id);
+
+    const lang = localStorage.getItem('portfolio_lang') || document.documentElement.lang || 'tr';
+    const label = lang === 'en' ? theme.en : theme.tr;
+
+    if (!badgeEl) {
+      badgeEl = document.createElement('div');
+      badgeEl.className = 'special-day-pill';
+      badgeEl.setAttribute('role', 'status');
+      const shell = document.querySelector('.page-shell');
+      if (shell) shell.appendChild(badgeEl);
+    }
+
+    badgeEl.innerHTML = `
+      <span class="special-day-pill__icon" aria-hidden="true">${theme.icon}</span>
+      <span class="special-day-pill__text">${label}</span>
+      <button type="button" class="special-day-pill__close" aria-label="Kapat">×</button>
+    `;
+
+    const closeBtn = badgeEl.querySelector('.special-day-pill__close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        if (badgeEl) badgeEl.remove();
+        badgeEl = null;
+      });
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const initialTheme = findActiveTheme(params.get('special'));
+  applySpecialTheme(initialTheme);
+
+  window.addEventListener('languageChanged', () => {
+    const activeId = document.body.getAttribute('data-special-theme');
+    if (activeId && badgeEl) {
+      applySpecialTheme(findActiveTheme(activeId));
+    }
+  });
+
+  // Expose helper for instant previewing (e.g. previewSpecialDay('29ekim'))
+  window.previewSpecialDay = (id) => applySpecialTheme(findActiveTheme(id));
+  window.SPECIAL_DAYS_LIST = SPECIAL_THEMES.map((t) => t.id);
+})();
