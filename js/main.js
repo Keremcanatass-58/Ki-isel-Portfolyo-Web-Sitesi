@@ -2021,7 +2021,7 @@
   }
 
   function seedEffect(effect) {
-    if (!canvas || !ctx || reducedMotion) return;
+    if (!canvas || !ctx) return;
     resizeSpecialCanvas();
     const isMobile = w < 720;
     items = [];
@@ -2138,7 +2138,7 @@
   }
 
   function renderSpecialFrame(ms) {
-    if (!ctx || !currentEffect || reducedMotion) return;
+    if (!ctx || !currentEffect) return;
     ctx.clearRect(0, 0, w, h);
     const isDark = document.body.getAttribute('data-theme') === 'dark';
 
@@ -2265,16 +2265,22 @@
       });
     }
 
-    animId = requestAnimationFrame(renderSpecialFrame);
+    if (!reducedMotion) {
+      animId = requestAnimationFrame(renderSpecialFrame);
+    }
   }
 
   function startEffect(effect) {
     if (animId) cancelAnimationFrame(animId);
     animId = null;
     currentEffect = effect;
-    if (!canvas || !ctx || reducedMotion || !effect) return;
+    if (!canvas || !ctx || !effect) return;
     seedEffect(effect);
-    animId = requestAnimationFrame(renderSpecialFrame);
+    if (reducedMotion) {
+      renderSpecialFrame(0);
+    } else {
+      animId = requestAnimationFrame(renderSpecialFrame);
+    }
   }
 
   window.addEventListener('resize', () => {
