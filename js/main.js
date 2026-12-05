@@ -667,12 +667,12 @@
       inner.innerHTML = `
         <div class="cv-page" id="cvSheet">
           <div class="cv-sheet">
-            <img class="cv-sheet__img" src="assets/cv/cv-page.png?v=3.0" alt="Keremcan Ataş CV" />
+            <img class="cv-sheet__img" src="assets/cv/cv-page.png?v=3.1" alt="Keremcan Ataş CV" />
           </div>
 
           <div class="case-actions cv-actions">
-            <a class="case-btn case-btn--primary" href="assets/cv/Keremcan_Atas_CV.pdf?v=3.0" download="Keremcan_Atas_CV.pdf">${isTr ? 'PDF İndir ↓' : 'Download PDF ↓'}</a>
-            <a class="case-btn case-btn--ghost" href="assets/cv/Keremcan_Atas_CV.pdf?v=3.0" target="_blank" rel="noreferrer">${isTr ? 'PDF Aç →' : 'Open PDF →'}</a>
+            <a class="case-btn case-btn--primary" href="assets/cv/Keremcan_Atas_CV.pdf?v=3.1" download="Keremcan_Atas_CV.pdf">${isTr ? 'PDF İndir ↓' : 'Download PDF ↓'}</a>
+            <a class="case-btn case-btn--ghost" href="assets/cv/Keremcan_Atas_CV.pdf?v=3.1" target="_blank" rel="noreferrer">${isTr ? 'PDF Aç →' : 'Open PDF →'}</a>
           </div>
         </div>
       `;
