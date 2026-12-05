@@ -190,7 +190,7 @@
   const burstLayer = $('[data-skill-burst]');
   const skillsList = [
     'C#', 'ASP.NET Core', '.NET 10', 'SQL Server', 'Flutter',
-    'SignalR', 'TCP/IP & VLAN', 'Switch / Firewall', 'Linux', 'OWASP & Siber Güvenlik'
+    'Wireshark', 'Nmap', 'Active Directory', 'Linux', 'Cisco Packet Tracer'
   ];
 
   function triggerSkillBurst() {
@@ -314,14 +314,14 @@
         ? [
             { title: 'Backend & .NET', items: ['C#', 'ASP.NET Core 8 / .NET 10', 'Entity Framework Core', 'SignalR', 'REST API', 'SQL Server & T-SQL'] },
             { title: 'Frontend & Mobil', items: ['JavaScript (ES6+)', 'HTML5 / CSS3', 'Flutter & Dart', 'Fabric.js', 'GSAP', 'React Native'] },
-            { title: 'Ağ & Sistem Altyapısı', items: ['TCP/IP & Subnetting', 'Switch & VLAN Konfigürasyonu', 'Sistem Odası & Kablolama', 'Canias ERP Desteği', 'Windows / Linux Temelleri'] },
-            { title: 'Siber Güvenlik & Araçlar', items: ['Ağ Güvenliği & Firewall', 'OWASP Web Güvenliği', 'Temel Penetrasyon / Ağ Analizi', 'Git & GitHub', 'Ticket & IT Operasyonları'] }
+            { title: 'Ağ & Sistem Altyapısı', items: ['Windows Active Directory', 'Linux', 'TCP/IP & Subnetting', 'Switch & VLAN Konfigürasyonu', 'Cisco Packet Tracer', 'Canias ERP Desteği'] },
+            { title: 'Siber Güvenlik & Araçlar', items: ['Wireshark', 'Nmap', 'Ağ Trafiği & Güvenlik Analizi', 'OWASP Web Güvenliği', 'Git & GitHub', 'IT Ticket Operasyonları'] }
           ]
         : [
             { title: 'Backend & .NET', items: ['C#', 'ASP.NET Core 8 / .NET 10', 'Entity Framework Core', 'SignalR', 'REST API', 'SQL Server & T-SQL'] },
             { title: 'Frontend & Mobile', items: ['JavaScript (ES6+)', 'HTML5 / CSS3', 'Flutter & Dart', 'Fabric.js', 'GSAP', 'React Native'] },
-            { title: 'Networking & Systems', items: ['TCP/IP & Subnetting', 'Switch & VLAN Configuration', 'Server Room & Cabling', 'Canias ERP Support', 'Windows / Linux Fundamentals'] },
-            { title: 'Cybersecurity & Tooling', items: ['Network Security & Firewall', 'OWASP Web Security', 'Traffic & Port Analysis', 'Git & GitHub', 'IT Operations & Ticketing'] }
+            { title: 'Networking & Systems', items: ['Windows Active Directory', 'Linux', 'TCP/IP & Subnetting', 'Switch & VLAN Configuration', 'Cisco Packet Tracer', 'Canias ERP Support'] },
+            { title: 'Cybersecurity & Tooling', items: ['Wireshark', 'Nmap', 'Traffic & Security Analysis', 'OWASP Web Security', 'Git & GitHub', 'IT Operations & Ticketing'] }
           ];
 
       const achievements = isTr
