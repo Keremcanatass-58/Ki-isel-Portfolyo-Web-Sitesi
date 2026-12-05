@@ -189,8 +189,8 @@
   const stackTrigger = $('[data-stack-burst-trigger]');
   const burstLayer = $('[data-skill-burst]');
   const skillsList = [
-    'C#', 'ASP.NET Core', '.NET 10', 'EF Core', 'SQL Server',
-    'SignalR', 'Angular', 'TypeScript', 'Flutter', 'React Native'
+    'C#', 'ASP.NET Core', '.NET 10', 'SQL Server', 'Flutter',
+    'SignalR', 'TCP/IP & VLAN', 'Switch / Firewall', 'Linux', 'OWASP & Siber Güvenlik'
   ];
 
   function triggerSkillBurst() {
@@ -210,7 +210,8 @@
       burstLayer.appendChild(pill);
 
       const angle = (i / skillsList.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
-      const dist = 120 + Math.random() * 110;
+      const scaleFactor = Math.min(1, window.innerWidth / 640);
+      const dist = (120 + Math.random() * 110) * scaleFactor;
       const tx = Math.cos(angle) * dist;
       const ty = Math.sin(angle) * dist * 0.72;
 
@@ -279,14 +280,14 @@
       const copy = isTr
         ? {
             eyebrow: 'Merhaba, ben Keremcan',
-            title: 'Ürünler üreten, öğrenmeyi alışkanlık eden bir yazılımcı.',
-            intro: 'Kocaeli merkezli C# odaklı full-stack geliştiriciyim. Kodun ötesinde kullanıcıya dokunan, ölçülebilir ve sürdürülebilir dijital deneyimler oluşturmayı amaçlıyorum.',
+            title: 'Yazılım geliştirme, ağ altyapısı ve siber güvenliği birleştiren mühendislik yaklaşımı.',
+            intro: 'Kocaeli merkezli; C# & ASP.NET Core odaklı full-stack geliştirici ve İnternet & Ağ Teknolojileri mezunuyum. Yazılımın yanı sıra kurumsal ağ yönetimi, sistem odası ve temel siber güvenlik alanlarında üretiyorum.',
             journey: 'Geçmişten Bugüne',
-            journeyText: "Sinop Üniversitesi'nde İnternet ve Ağ Teknolojileri alanında 3.44 ortalama ve onur belgesiyle eğitim aldım. Staj sürecimde kurumsal ağ, Canias ERP ve IT destek alanlarında deneyim kazandım. Bugün ASP.NET Core, .NET ekosistemi ve modern web teknolojileriyle ürün geliştiriyorum.",
+            journeyText: "Sinop Üniversitesi İnternet ve Ağ Teknolojileri programını 3.44 ortalama ve Onur Belgesi ile tamamladım. Efe Endüstriyel'de IT Destek Stajyeri olarak kurumsal ağ kablolama, switch konfigürasyonu, sistem odası yönetimi ve Canias ERP süreçlerinde görev aldım. Bugün hem .NET ekosistemiyle ürünler geliştiriyor hem de ağ/siber güvenlik bilgimi derinleştiriyorum.",
             focus: 'Odak Alanlarım',
-            focusText: 'Backend mimarisi, REST API, veri modelleme, gerçek zamanlı uygulamalar ve çok platformlu kullanıcı deneyimleri.',
+            focusText: 'Backend mimarisi, REST API, gerçek zamanlı uygulamalar (SignalR), kurumsal ağ topolojisi, sistem güvenliği ve çok platformlu arayüzler.',
             building: 'Şu An İnşa Ettiklerim',
-            buildingText: 'Kartist, Ritma ve MENZİLİM gibi farklı problemleri gerçek kullanıcı ihtiyaçlarına dönüştüren uçtan uca projeler geliştiriyorum.',
+            buildingText: 'Kartist, Ritma ve MENZİLİM gibi gerçek kullanıcı problemlerini çözen uçtan uca ürünler geliştiriyorum.',
             contact: 'Birlikte çalışalım',
             github: 'GitHub Profilim',
             linkedin: 'LinkedIn Profilim',
@@ -294,23 +295,52 @@
           }
         : {
             eyebrow: "Hello, I'm Keremcan",
-            title: 'A software developer who builds products and makes learning a habit.',
-            intro: "I'm a C#-focused full-stack developer based in Kocaeli. Beyond writing code, I aim to create measurable, sustainable digital experiences that make a real impact on users.",
+            title: 'Combining software engineering, network infrastructure, and cybersecurity.',
+            intro: "I'm a C# & ASP.NET Core focused full-stack developer and Internet & Network Technologies graduate based in Kocaeli. Alongside building software products, I work across enterprise networking, system administration, and cybersecurity fundamentals.",
             journey: 'My Journey',
-            journeyText: 'I studied Internet and Network Technologies at Sinop University, graduating with a 3.44 GPA and Honor Roll distinction. During my internship, I gained experience in corporate networking, Canias ERP, and IT support. Today, I build products with ASP.NET Core, the .NET ecosystem, and modern web technologies.',
+            journeyText: 'I graduated from Sinop University in Internet & Network Technologies with a 3.44 GPA and Honor Roll. During my IT Support internship at Efe Endüstriyel, I handled enterprise cabling, switch configuration, server room operations, and Canias ERP support. Today I build full-stack .NET products while deepening my network and security expertise.',
             focus: 'Areas of Focus',
-            focusText: 'Backend architecture, REST APIs, data modeling, real-time applications, and cross-platform user experiences.',
+            focusText: 'Backend architecture, REST APIs, real-time apps (SignalR), enterprise network topology, system security, and cross-platform UIs.',
             building: "What I'm Building",
-            buildingText: 'I develop end-to-end projects such as Kartist, Ritma, and MENZİLİM, turning real user needs into practical digital products.',
+            buildingText: 'I develop end-to-end products such as Kartist, Ritma, and MENZİLİM that solve real-world user workflows.',
             contact: "Let's work together",
             github: 'GitHub Profile',
             linkedin: 'LinkedIn Profile',
             mail: 'Send a Message'
           };
 
+      const experiences = window.PORTFOLIO_DATA?.experiences || [];
+      const skillGroups = isTr
+        ? [
+            { title: 'Backend & .NET', items: ['C#', 'ASP.NET Core 8 / .NET 10', 'Entity Framework Core', 'SignalR', 'REST API', 'SQL Server & T-SQL'] },
+            { title: 'Frontend & Mobil', items: ['JavaScript (ES6+)', 'HTML5 / CSS3', 'Flutter & Dart', 'Fabric.js', 'GSAP', 'React Native'] },
+            { title: 'Ağ & Sistem Altyapısı', items: ['TCP/IP & Subnetting', 'Switch & VLAN Konfigürasyonu', 'Sistem Odası & Kablolama', 'Canias ERP Desteği', 'Windows / Linux Temelleri'] },
+            { title: 'Siber Güvenlik & Araçlar', items: ['Ağ Güvenliği & Firewall', 'OWASP Web Güvenliği', 'Temel Penetrasyon / Ağ Analizi', 'Git & GitHub', 'Ticket & IT Operasyonları'] }
+          ]
+        : [
+            { title: 'Backend & .NET', items: ['C#', 'ASP.NET Core 8 / .NET 10', 'Entity Framework Core', 'SignalR', 'REST API', 'SQL Server & T-SQL'] },
+            { title: 'Frontend & Mobile', items: ['JavaScript (ES6+)', 'HTML5 / CSS3', 'Flutter & Dart', 'Fabric.js', 'GSAP', 'React Native'] },
+            { title: 'Networking & Systems', items: ['TCP/IP & Subnetting', 'Switch & VLAN Configuration', 'Server Room & Cabling', 'Canias ERP Support', 'Windows / Linux Fundamentals'] },
+            { title: 'Cybersecurity & Tooling', items: ['Network Security & Firewall', 'OWASP Web Security', 'Traffic & Port Analysis', 'Git & GitHub', 'IT Operations & Ticketing'] }
+          ];
+
+      const achievements = isTr
+        ? [
+            { badge: 'BTK Akademi · 18.12.2025', title: 'ASP.NET Core MVC', org: 'Bilgi Teknolojileri ve İletişim Kurumu · No: BozfxvMalM' },
+            { badge: 'BTK Akademi · 17.09.2026', title: 'Yapay Zekâ ile Web ve Mobil Uygulama Geliştirme', org: 'Bilgi Teknolojileri ve İletişim Kurumu · No: WzqkFkOjndJ' },
+            { badge: 'Akademik', title: 'Onur Belgesi (3.44 / 4.00 GNO)', org: 'Sinop Üniversitesi — İnternet ve Ağ Teknolojileri' },
+            { badge: 'Saha Deneyimi', title: 'Kurumsal Ağ & Sistem Odası Kurulumu', org: 'Efe Endüstriyel Soğutma Sanayi A.Ş.' }
+          ]
+        : [
+            { badge: 'BTK Akademi · Dec 18, 2025', title: 'ASP.NET Core MVC', org: 'Information & Communication Technologies Authority · ID: BozfxvMalM' },
+            { badge: 'BTK Akademi · Sep 17, 2026', title: 'Web & Mobile App Development with AI', org: 'Information & Communication Technologies Authority · ID: WzqkFkOjndJ' },
+            { badge: 'Academic', title: 'Honor Roll (3.44 / 4.00 GPA)', org: 'Sinop University — Internet & Network Technologies' },
+            { badge: 'Field Experience', title: 'Enterprise Network & Server Room Setup', org: 'Efe Endüstriyel Soğutma Sanayi A.Ş.' }
+          ];
+
       inner.innerHTML = `
         <div class="profile-page" id="profilePage">
-          <section class="profile-hero">
+          <section class="profile-hero-card">
             <div class="profile-portrait-wrap">
               <span class="profile-orbit profile-orbit--one"></span>
               <span class="profile-orbit profile-orbit--two"></span>
@@ -318,16 +348,33 @@
               <span class="profile-status"><i></i>${isTr ? 'Yeni fırsatlara açık' : 'Open to opportunities'}</span>
             </div>
             <div class="profile-hero__copy">
-              <span class="profile-eyebrow">${copy.eyebrow}</span>
+              <div class="profile-hero__badges">
+                <span class="profile-eyebrow">${copy.eyebrow}</span>
+                <span class="profile-location-pill">📍 Çayırova, Kocaeli</span>
+              </div>
               <h1 class="profile-title">${copy.title}</h1>
               <p class="profile-intro">${copy.intro}</p>
+              <div class="profile-hero__actions">
+                <a class="case-btn case-btn--primary" href="assets/cv/Keremcan_Atas_CV.pdf" target="_blank" rel="noreferrer">${isTr ? 'CV Görüntüle (PDF) ↗' : 'View CV (PDF) ↗'}</a>
+                <a class="case-btn case-btn--ghost" href="assets/cv/Keremcan_Atas_CV.pdf" download="Keremcan_Atas_CV.pdf">${isTr ? 'CV İndir ↓' : 'Download CV ↓'}</a>
+                <button class="case-btn case-btn--ghost" type="button" data-inline-view="contact">${isTr ? 'İletişime Geç →' : 'Get in Touch →'}</button>
+              </div>
             </div>
           </section>
 
           <div class="profile-stats">
-            <article><strong>3.44</strong><span>${isTr ? 'Not Ortalaması' : 'GPA'}</span></article>
-            <article><strong>.NET</strong><span>${isTr ? 'Ana Teknoloji' : 'Core Stack'}</span></article>
-            <article><strong>5+</strong><span>${isTr ? 'Ürün & Proje' : 'Products & Projects'}</span></article>
+            <article>
+              <strong>3.44 / 4.00</strong>
+              <span>${isTr ? 'Not Ortalaması · Onur Belgesi' : 'GPA · Honor Roll'}</span>
+            </article>
+            <article>
+              <strong>C# &amp; .NET</strong>
+              <span>${isTr ? 'Ana Uzmanlık Odağı' : 'Core Engineering Stack'}</span>
+            </article>
+            <article>
+              <strong>4+</strong>
+              <span>${isTr ? 'Yayında & Geliştirilen Ürün' : 'Shipped & Active Products'}</span>
+            </article>
           </div>
 
           <section class="profile-grid">
@@ -346,12 +393,73 @@
               <span class="profile-card__index">03</span>
               <h2>${copy.building}</h2>
               <p>${copy.buildingText}</p>
-              <div class="profile-project-dots"><i></i><i></i><i></i></div>
+              <div class="profile-quick-projects">
+                <button type="button" data-inline-view="kartist">Kartist ↗</button>
+                <button type="button" data-inline-view="ritma">Ritma ↗</button>
+                <button type="button" data-inline-view="menzilim">MENZİLİM ↗</button>
+                <button type="button" data-inline-view="smartorganizer">SmartOrganizer ↗</button>
+              </div>
             </article>
           </section>
 
+          <section class="profile-section">
+            <div class="profile-section__head">
+              <span class="profile-card__index">04</span>
+              <h2>${t('about.expTitle')}</h2>
+            </div>
+            <div class="profile-timeline">
+              ${experiences.map((exp) => {
+                const expCopy = exp[state.lang] || exp.tr;
+                return `
+                  <article class="profile-timeline__item">
+                    <span class="profile-timeline__period">${exp.period}</span>
+                    <h3>${expCopy.role}</h3>
+                    <div class="profile-timeline__company">${exp.company}</div>
+                    <p>${expCopy.desc}</p>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <section class="profile-section">
+            <div class="profile-section__head">
+              <span class="profile-card__index">05</span>
+              <h2>${t('about.skillsTitle')}</h2>
+            </div>
+            <div class="profile-skills-grid">
+              ${skillGroups.map((grp) => `
+                <article class="profile-skill-card">
+                  <h3>${grp.title}</h3>
+                  <div class="profile-tags">
+                    ${grp.items.map((item) => `<span>${item}</span>`).join('')}
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="profile-section">
+            <div class="profile-section__head">
+              <span class="profile-card__index">06</span>
+              <h2>${isTr ? 'Öne Çıkan Başarılar & Belgeler' : 'Achievements & Credentials'}</h2>
+            </div>
+            <div class="profile-certs-grid">
+              ${achievements.map((item) => `
+                <article class="profile-cert-card">
+                  <span class="profile-cert-badge">${item.badge}</span>
+                  <h3>${item.title}</h3>
+                  <p>${item.org}</p>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+
           <section class="profile-contact">
-            <div><span>${copy.contact}</span><strong>Keremcan Ataş</strong></div>
+            <div class="profile-contact__info">
+              <span>${copy.contact}</span>
+              <strong>Keremcan Ataş · Çayırova, Kocaeli</strong>
+            </div>
             <div class="profile-links">
               <a href="https://github.com/Keremcanatass-58" target="_blank" rel="noreferrer">${copy.github} →</a>
               <a href="https://www.linkedin.com/in/keremcan-atas" target="_blank" rel="noreferrer">${copy.linkedin} →</a>
@@ -360,8 +468,196 @@
           </section>
         </div>`;
 
+      $$('[data-inline-view]', inner).forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sfx.open();
+          switchView(btn.getAttribute('data-inline-view'));
+        });
+      });
+
       if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        window.gsap.from('#profilePage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
+        window.gsap.from('#profilePage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out' });
+      }
+      return;
+    }
+
+    if (view === 'contact') {
+      const isTr = state.lang === 'tr';
+      const endpoint = 'https://formspree.io/f/mrpkzyzw';
+
+      inner.innerHTML = `
+        <div class="contact-page" id="contactPage">
+          <header class="contact-hero">
+            <span class="contact-eyebrow">${t('contact.eyebrow')}</span>
+            <h1 class="contact-title">${t('contact.title')}</h1>
+            <p class="contact-subtitle">${t('contact.subtitle')}</p>
+          </header>
+
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="contactName" class="form-label">${t('contact.name')}</label>
+              <input type="text" id="contactName" name="name" class="form-input" required autocomplete="name" aria-describedby="nameError" />
+              <span class="form-error" id="nameError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactEmail" class="form-label">${t('contact.email')}</label>
+              <input type="email" id="contactEmail" name="email" class="form-input" required autocomplete="email" aria-describedby="emailError" />
+              <span class="form-error" id="emailError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject" class="form-label">${t('contact.subject')}</label>
+              <input type="text" id="contactSubject" name="subject" class="form-input" required aria-describedby="subjectError" />
+              <span class="form-error" id="subjectError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage" class="form-label">${t('contact.message')}</label>
+              <textarea id="contactMessage" name="message" class="form-textarea" rows="5" required aria-describedby="messageError"></textarea>
+              <span class="form-error" id="messageError" aria-live="polite"></span>
+            </div>
+
+            <div class="honeypot" aria-hidden="true">
+              <label for="contactWebsite">${t('contact.honeypot')}</label>
+              <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button type="submit" class="form-submit case-btn case-btn--primary" id="contactSubmit">
+              <span class="submit-text">${t('contact.send')}</span>
+              <span class="submit-loading" hidden>${t('contact.sending')}</span>
+            </button>
+
+            <div class="form-status" id="contactStatus" aria-live="polite" hidden></div>
+          </form>
+        </div>`;
+
+      const form = $('#contactForm');
+      const submitBtn = $('#contactSubmit');
+      const statusEl = $('#contactStatus');
+      const submitText = $('.submit-text', submitBtn);
+      const submitLoading = $('.submit-loading', submitBtn);
+
+      function showError(inputId, message) {
+        const input = $(`#${inputId}`);
+        const errorEl = $(`#${inputId}Error`);
+        if (input) input.setAttribute('aria-invalid', 'true');
+        if (errorEl) errorEl.textContent = message;
+      }
+
+      function clearError(inputId) {
+        const input = $(`#${inputId}`);
+        const errorEl = $(`#${inputId}Error`);
+        if (input) input.removeAttribute('aria-invalid');
+        if (errorEl) errorEl.textContent = '';
+      }
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function validateForm() {
+        let isValid = true;
+        const name = $('#contactName').value.trim();
+        const email = $('#contactEmail').value.trim();
+        const subject = $('#contactSubject').value.trim();
+        const message = $('#contactMessage').value.trim();
+
+        if (!name) {
+          showError('contactName', isTr ? 'İsim gerekli' : 'Name is required');
+          isValid = false;
+        } else {
+          clearError('contactName');
+        }
+
+        if (!email) {
+          showError('contactEmail', isTr ? 'E-posta gerekli' : 'Email is required');
+          isValid = false;
+        } else if (!validateEmail(email)) {
+          showError('contactEmail', isTr ? 'Geçerli bir e-posta girin' : 'Enter a valid email');
+          isValid = false;
+        } else {
+          clearError('contactEmail');
+        }
+
+        if (!subject) {
+          showError('contactSubject', isTr ? 'Konu gerekli' : 'Subject is required');
+          isValid = false;
+        } else {
+          clearError('contactSubject');
+        }
+
+        if (!message) {
+          showError('contactMessage', isTr ? 'Mesaj gerekli' : 'Message is required');
+          isValid = false;
+        } else {
+          clearError('contactMessage');
+        }
+
+        return isValid;
+      }
+
+      function setSubmitting(isSubmitting) {
+        submitBtn.disabled = isSubmitting;
+        if (submitText) submitText.hidden = isSubmitting;
+        if (submitLoading) submitLoading.hidden = !isSubmitting;
+      }
+
+      function showStatus(message, isSuccess) {
+        statusEl.textContent = message;
+        statusEl.hidden = false;
+        statusEl.className = 'form-status ' + (isSuccess ? 'form-status--success' : 'form-status--error');
+      }
+
+      async function handleSubmit(e) {
+        e.preventDefault();
+
+        if (!validateForm()) return;
+
+        const honeypot = $('#contactWebsite').value;
+        if (honeypot) return;
+
+        setSubmitting(true);
+        statusEl.hidden = true;
+
+        const formData = new FormData(form);
+
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          if (res.ok) {
+            showStatus(t('contact.success'), true);
+            sfx.success();
+            form.reset();
+          } else {
+            const data = await res.json().catch(() => ({}));
+            showStatus(data.error || t('contact.error'), false);
+            sfx.error();
+          }
+        } catch (err) {
+          showStatus(t('contact.error'), false);
+          sfx.error();
+        } finally {
+          setSubmitting(false);
+        }
+      }
+
+      form.addEventListener('submit', handleSubmit);
+
+      ['contactName', 'contactEmail', 'contactSubject', 'contactMessage'].forEach((id) => {
+        const el = $(`#${id}`);
+        if (el) {
+          el.addEventListener('input', () => clearError(id), { passive: true });
+          el.addEventListener('blur', () => validateForm(), { passive: true });
+        }
+      });
+
+      if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.gsap.from('#contactPage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
       }
       return;
     }
@@ -427,12 +723,12 @@
           <div class="project-showcase__glow"></div>
           <div class="project-showcase__desktop">
             <div class="project-showcase__bar"><i></i><i></i><i></i><span></span></div>
-            <img src="${visual.desktop}" alt="${copy.title} masaüstü görünümü" />
+            <img src="${visual.desktop}" alt="${copy.title} masaüstü görünümü" loading="lazy" decoding="async" />
           </div>
           ${view === 'smartorganizer' ? '' : `
           <div class="project-showcase__mobile">
             <div class="project-showcase__speaker"></div>
-            <img src="${visual.mobile}" alt="${copy.title} mobil görünümü" />
+            <img src="${visual.mobile}" alt="${copy.title} mobil görünümü" loading="lazy" decoding="async" />
           </div>`}
         </div>`
       : `<div class="project-showcase project-showcase--crafted">
@@ -446,12 +742,60 @@
           </div>
         </div>`;
 
+    const featuresHtml = Array.isArray(copy.features) && copy.features.length
+      ? `
+        <section class="project-detail-section">
+          <div class="project-detail-section__head">
+            <span class="project-story-card__number">03</span>
+            <h3>${t('case.features')}</h3>
+          </div>
+          <div class="project-features-grid">
+            ${copy.features.map((f, idx) => `
+              <article class="project-feature-card">
+                <span class="project-feature-card__idx">0${idx + 1}</span>
+                <h4>${f.title}</h4>
+                <p>${f.desc}</p>
+              </article>
+            `).join('')}
+          </div>
+        </section>`
+      : '';
+
+    const archHtml = Array.isArray(copy.architecture) && copy.architecture.length
+      ? `
+        <section class="project-detail-section">
+          <div class="project-detail-section__head">
+            <span class="project-story-card__number">04</span>
+            <h3>${t('case.architecture')}</h3>
+          </div>
+          <div class="project-arch-grid">
+            ${copy.architecture.map((item) => `
+              <div class="project-arch-item">
+                <strong>${item.layer}</strong>
+                <span>${item.detail}</span>
+              </div>
+            `).join('')}
+          </div>
+        </section>`
+      : '';
+
+    const learningsHtml = copy.learnings
+      ? `
+        <section class="project-learnings-card">
+          <span class="project-story-card__number">05 · ${t('case.learnings')}</span>
+          <p>${copy.learnings}</p>
+        </section>`
+      : '';
+
     inner.innerHTML = `
       <article class="project-page" id="projectPage">
         <header class="project-hero">
           <div class="project-hero__copy">
             ${logoHtml}
-            <span class="case-badge">${project.year} · ${project.category.toUpperCase()}</span>
+            <div class="case-meta-row">
+              <span class="case-badge">${project.year} · ${project.category.toUpperCase()}</span>
+              ${copy.role ? `<span class="case-role-pill">${t('case.role')}: ${copy.role}</span>` : ''}
+            </div>
             <h2 class="case-title">${copy.title}</h2>
             <p class="case-summary">${copy.summary}</p>
             <div class="case-actions project-actions">
@@ -479,6 +823,10 @@
           </article>
         </div>
 
+        ${featuresHtml}
+        ${archHtml}
+        ${learningsHtml}
+
         <div class="case-tags">${project.tags.map((tag) => `<span>${tag}</span>`).join('')}</div>
 
         <div class="case-pager">
@@ -501,6 +849,8 @@
   }
 
   // --- 7. GSAP SVG Curved Wave Page Transition + Hash Routing ---
+  let activeTransitionTL = null;
+
   function switchView(nextView, pushHash = true) {
     if (state.view === nextView) {
       if (pushHash) {
@@ -534,29 +884,41 @@
       return;
     }
 
+    if (activeTransitionTL) {
+      activeTransitionTL.kill();
+      activeTransitionTL = null;
+    }
+    window.gsap.killTweensOf(pathEl);
+
     state.isTransitioning = true;
     pathEl.setAttribute('fill', gradientMap[nextView] || 'url(#grad-default)');
 
+    const resetWave = () => {
+      state.isTransitioning = false;
+      activeTransitionTL = null;
+      pathEl.setAttribute('d', 'M 0 0 V 0 Q 50 0 100 0 V 0 z');
+    };
+
     const tl = window.gsap.timeline({
-      onComplete: () => {
-        state.isTransitioning = false;
-      }
+      onComplete: resetWave,
+      onInterrupt: resetWave
     });
+    activeTransitionTL = tl;
 
     tl.set(pathEl, { attr: { d: 'M 0 100 V 100 Q 50 100 100 100 V 100 z' } })
       .to(pathEl, {
-        duration: 0.34,
+        duration: 0.28,
         ease: 'power2.in',
         attr: { d: 'M 0 100 V 50 Q 50 0 100 50 V 100 z' }
       })
       .to(pathEl, {
-        duration: 0.24,
+        duration: 0.22,
         ease: 'power2.out',
         attr: { d: 'M 0 100 V 0 Q 50 0 100 0 V 100 z' },
         onComplete: commitView
       })
       .to(pathEl, {
-        duration: 0.38,
+        duration: 0.32,
         ease: 'power3.inOut',
         attr: { d: 'M 0 0 V 0 Q 50 0 100 0 V 0 z' }
       });
@@ -573,6 +935,7 @@
           btn.classList.remove('is-bouncing');
           void btn.offsetWidth;
           btn.classList.add('is-bouncing');
+          setTimeout(() => btn.classList.remove('is-bouncing'), 500);
         }
       }
       switchView(target);
@@ -611,6 +974,8 @@
     if (state.view !== 'home') {
       renderViewContent(state.view);
     }
+
+    window.dispatchEvent(new CustomEvent('languageChanged', { detail: { lang } }));
   }
 
   $('[data-lang-toggle]').addEventListener('click', () => {
@@ -621,7 +986,8 @@
   // --- 9. Smooth Physics-Lerped macOS Dock Magnification ---
   const dock = $('#dock');
   const dockItems = $$('.dock__item', dock);
-  if (dock && dockItems.length) {
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (dock && dockItems.length && canHoverFine) {
     const dockState = dockItems.map((el) => ({
       el,
       scale: 1,
@@ -634,6 +1000,39 @@
       item.addEventListener('mouseenter', () => sfx.hover());
     });
 
+    let dockRaf = null;
+
+    function animateDock() {
+      let moving = false;
+      dockState.forEach((item) => {
+        const dScale = item.targetScale - item.scale;
+        const dLift = item.targetLift - item.lift;
+        if (Math.abs(dScale) > 0.001 || Math.abs(dLift) > 0.05) {
+          moving = true;
+          item.scale += dScale * 0.22;
+          item.lift += dLift * 0.22;
+        } else {
+          item.scale = item.targetScale;
+          item.lift = item.targetLift;
+        }
+        const spread = (item.scale - 1) * 14;
+        item.el.style.transform = `translateY(${item.lift.toFixed(2)}px) scale(${item.scale.toFixed(3)})`;
+        item.el.style.marginLeft = `${spread.toFixed(2)}px`;
+        item.el.style.marginRight = `${spread.toFixed(2)}px`;
+      });
+      if (moving) {
+        dockRaf = requestAnimationFrame(animateDock);
+      } else {
+        dockRaf = null;
+      }
+    }
+
+    function ensureDockAnimating() {
+      if (!dockRaf) {
+        dockRaf = requestAnimationFrame(animateDock);
+      }
+    }
+
     dock.addEventListener('mousemove', (e) => {
       dockState.forEach((item) => {
         const rect = item.el.getBoundingClientRect();
@@ -645,6 +1044,7 @@
         item.targetScale = 1 + eased * 0.38;
         item.targetLift = eased * -12;
       });
+      ensureDockAnimating();
     });
 
     dock.addEventListener('mouseleave', () => {
@@ -652,23 +1052,13 @@
         item.targetScale = 1;
         item.targetLift = 0;
       });
+      ensureDockAnimating();
     });
-
-    function animateDock() {
-      dockState.forEach((item) => {
-        item.scale += (item.targetScale - item.scale) * 0.22;
-        item.lift += (item.targetLift - item.lift) * 0.22;
-        const spread = (item.scale - 1) * 14;
-        item.el.style.transform = `translateY(${item.lift.toFixed(2)}px) scale(${item.scale.toFixed(3)})`;
-        item.el.style.marginLeft = `${spread.toFixed(2)}px`;
-        item.el.style.marginRight = `${spread.toFixed(2)}px`;
-      });
-      requestAnimationFrame(animateDock);
-    }
-    animateDock();
   }
 
   // --- 10. Creative Neural-Art Home Background ---
+  let backgroundNetwork = null;
+
   function initBackgroundNetwork() {
     const canvas = $('#bgNetworkCanvas');
     if (!canvas) return;
@@ -681,6 +1071,12 @@
     let packets = [];
     let stars = [];
     let randomSeed = 20261204;
+    let backgroundPaused = false;
+    let convergeOverride = null;
+    let burstParticles = [];
+    let introPhase = 'idle';
+    let introProgress = 0;
+
     const random = () => {
       randomSeed |= 0;
       randomSeed = (randomSeed + 0x6D2B79F5) | 0;
@@ -690,10 +1086,18 @@
     };
     const pointer = { x: -9999, y: -9999 };
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+    let resizeTimer = null;
+    function resize(force = false) {
+      const nextW = window.innerWidth;
+      const nextH = window.innerHeight;
+      if (!force && w > 0 && Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 48) {
+        return;
+      }
+      dpr = nextW < 720
+        ? Math.min(window.devicePixelRatio || 1, 1.5)
+        : Math.min(window.devicePixelRatio || 1, 2);
+      w = nextW;
+      h = nextH;
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       canvas.style.width = `${w}px`;
@@ -721,8 +1125,11 @@
       packets = [];
     }
 
-    resize();
-    window.addEventListener('resize', resize);
+    resize(true);
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => resize(false), 120);
+    });
     window.addEventListener('mousemove', (e) => {
       pointer.x = e.clientX;
       pointer.y = e.clientY;
@@ -769,9 +1176,9 @@
     }
 
     function drawThreatMap(time, isDark) {
-      if (w < 720) return;
-      const mapW = Math.min(w * 0.72, 900);
-      const mapH = mapW * 0.42;
+      const isMobile = w < 720;
+      const mapW = isMobile ? Math.min(w * 0.92, 520) : Math.min(w * 0.72, 900);
+      const mapH = mapW * (isMobile ? 0.54 : 0.42);
       const mapX = w * 0.5 - mapW * 0.5;
       const mapY = h * 0.52 - mapH * 0.5;
       const blue = isDark ? '93,180,255' : '43,119,190';
@@ -809,13 +1216,13 @@
         ctx.closePath(); ctx.fill(); ctx.stroke();
       });
 
-      const nodes = [
+      const threatNodes = [
         [.12,.31,'US'], [.46,.27,'GB'], [.56,.31,'TR'], [.61,.39,'IN'],
         [.23,.63,'BR'], [.72,.30,'RU'], [.82,.42,'CN'], [.89,.58,'AU']
       ].map(([x,y,name]) => ({ name, x: mapX + x * mapW, y: mapY + y * mapH }));
 
       [[0,5],[1,6],[1,2],[2,3],[5,7],[4,1],[3,7],[0,4],[6,7],[2,5]].forEach((pair, routeIndex) => {
-        const from = nodes[pair[0]], to = nodes[pair[1]];
+        const from = threatNodes[pair[0]], to = threatNodes[pair[1]];
         const progress = ((time * (0.00012 + routeIndex * 0.000008)) + routeIndex * 0.13) % 1;
         const controlX = (from.x + to.x) * 0.5;
         const controlY = Math.min(from.y, to.y) - (35 + routeIndex * 3);
@@ -829,11 +1236,16 @@
         const px = inv * inv * from.x + 2 * inv * progress * controlX + progress * progress * to.x;
         const py = inv * inv * from.y + 2 * inv * progress * controlY + progress * progress * to.y;
         ctx.beginPath(); ctx.arc(px, py, 2.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${color},0.95)`; ctx.shadowBlur = 10;
-        ctx.shadowColor = `rgba(${color},0.75)`; ctx.fill(); ctx.shadowBlur = 0;
+        ctx.fillStyle = `rgba(${color},0.95)`;
+        if (!isMobile) {
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `rgba(${color},0.75)`;
+        }
+        ctx.fill();
+        ctx.shadowBlur = 0;
       });
 
-      nodes.forEach((node, index) => {
+      threatNodes.forEach((node, index) => {
         const pulse = 4 + Math.sin(time * 0.003 + index) * 2;
         ctx.beginPath(); ctx.arc(node.x, node.y, pulse, 0, Math.PI * 2);
         ctx.strokeStyle = `rgba(${index % 4 === 0 ? red : blue},${isDark ? 0.32 : 0.22})`;
@@ -853,7 +1265,69 @@
       ctx.restore();
     }
 
+    function drawBurstParticles(time) {
+      if (burstParticles.length === 0) return;
+      const cx = w * 0.5;
+      const cy = h * 0.5;
+      const isDark = state.theme === 'dark';
+      const accentRgb = isDark ? '132,182,255' : '79,141,255';
+      const redRgb = '255,82,82';
+
+      burstParticles.forEach((p, idx) => {
+        const life = 1 - p.t / p.duration;
+        if (life <= 0) return;
+
+        const px = cx + Math.cos(p.angle) * p.dist * (1 - life);
+        const py = cy + Math.sin(p.angle) * p.dist * (1 - life);
+
+        ctx.beginPath();
+        ctx.arc(px, py, p.r * life, 0, Math.PI * 2);
+        const color = p.isShockwave ? redRgb : accentRgb;
+        ctx.fillStyle = `rgba(${color},${life * p.alpha})`;
+        if (p.isShockwave) {
+          ctx.strokeStyle = `rgba(${color},${life * 0.6})`;
+          ctx.lineWidth = 3 * life;
+          ctx.stroke();
+        } else {
+          ctx.fill();
+        }
+      });
+
+      burstParticles = burstParticles.filter(p => p.t < p.duration);
+      burstParticles.forEach(p => p.t += 16);
+    }
+
+    function drawConvergeLines(time) {
+      if (!convergeOverride) return;
+      const { cx, cy, progress } = convergeOverride;
+      if (progress >= 1) return;
+
+      const isDark = state.theme === 'dark';
+      const accentRgb = isDark ? '132,182,255' : '79,141,255';
+      const lineRgb = isDark ? '245,245,242' : '22,22,22';
+
+      nodes.forEach((n) => {
+        const dx = cx - n.x;
+        const dy = cy - n.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 1) return;
+
+        ctx.beginPath();
+        ctx.moveTo(n.x, n.y);
+        ctx.lineTo(cx, cy);
+        const alpha = (1 - progress) * (1 - Math.min(dist / Math.max(w, h), 1)) * (isDark ? 0.25 : 0.18);
+        ctx.strokeStyle = `rgba(${accentRgb},${alpha})`;
+        ctx.lineWidth = 1 + progress * 2;
+        ctx.stroke();
+      });
+    }
+
     function tick(ms = 0) {
+      if (backgroundPaused && introPhase === 'idle') {
+        requestAnimationFrame(tick);
+        return;
+      }
+
       ctx.clearRect(0, 0, w, h);
       const isDark = state.theme === 'dark';
 
@@ -870,7 +1344,12 @@
       }
 
       drawFlow(ms, isDark);
-      drawThreatMap(ms, isDark);
+
+      if (introPhase !== 'idle') {
+        drawConvergeLines(ms);
+      } else {
+        drawThreatMap(ms, isDark);
+      }
 
       const lineRgb = isDark ? '245,245,242' : '22,22,22';
       const accentRgb = isDark ? '132,182,255' : '79,141,255';
@@ -883,42 +1362,56 @@
         ctx.fill();
       });
 
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        if (!reducedMotion) {
-          const dxp = n.x - pointer.x;
-          const dyp = n.y - pointer.y;
-          const dp = Math.hypot(dxp, dyp);
-          if (dp < 140 && dp > 0) {
-            n.vx += (dxp / dp) * 0.035;
-            n.vy += (dyp / dp) * 0.035;
+      if (introPhase !== 'burst' && introPhase !== 'wave') {
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          if (!reducedMotion && !backgroundPaused) {
+            if (convergeOverride && convergeOverride.progress < 1) {
+              const dx = convergeOverride.cx - n.x;
+              const dy = convergeOverride.cy - n.y;
+              const dist = Math.hypot(dx, dy);
+              if (dist > 1) {
+                const force = convergeOverride.progress * 0.12;
+                n.vx += (dx / dist) * force;
+                n.vy += (dy / dist) * force;
+              }
+            } else {
+              const dxp = n.x - pointer.x;
+              const dyp = n.y - pointer.y;
+              const dp = Math.hypot(dxp, dyp);
+              if (dp < 140 && dp > 0) {
+                n.vx += (dxp / dp) * 0.035;
+                n.vy += (dyp / dp) * 0.035;
+              }
+              n.vx = Math.max(-0.55, Math.min(0.55, n.vx * 0.996));
+              n.vy = Math.max(-0.55, Math.min(0.55, n.vy * 0.996));
+            }
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x < -20 || n.x > w + 20) n.vx *= -1;
+            if (n.y < -20 || n.y > h + 20) n.vy *= -1;
           }
-          n.vx = Math.max(-0.55, Math.min(0.55, n.vx * 0.996));
-          n.vy = Math.max(-0.55, Math.min(0.55, n.vy * 0.996));
-          n.x += n.vx;
-          n.y += n.vy;
-          if (n.x < -20 || n.x > w + 20) n.vx *= -1;
-          if (n.y < -20 || n.y > h + 20) n.vy *= -1;
-        }
 
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${accentRgb},${isDark ? 0.22 : 0.16})`;
-        ctx.fill();
+          ctx.beginPath();
+          ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${accentRgb},${isDark ? 0.22 : 0.16})`;
+          ctx.fill();
 
-        for (let j = i + 1; j < nodes.length; j++) {
-          const m = nodes[j];
-          const d = Math.hypot(n.x - m.x, n.y - m.y);
-          if (d < 150) {
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(${lineRgb},${(1 - d / 150) * (isDark ? 0.105 : 0.075)})`;
-            ctx.lineWidth = 0.75;
-            ctx.stroke();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const m = nodes[j];
+            const d = Math.hypot(n.x - m.x, n.y - m.y);
+            if (d < 150) {
+              ctx.beginPath();
+              ctx.moveTo(n.x, n.y);
+              ctx.lineTo(m.x, m.y);
+              const lineAlpha = (1 - d / 150) * (isDark ? 0.105 : 0.075) * (convergeOverride ? (1 + convergeOverride.progress * 3) : 1);
+              ctx.strokeStyle = `rgba(${lineRgb},${Math.min(lineAlpha, isDark ? 0.4 : 0.3)})`;
+              ctx.lineWidth = 0.75 + (convergeOverride ? convergeOverride.progress * 1.5 : 0);
+              ctx.stroke();
 
-            if (!reducedMotion && packets.length < 18 && Math.random() < 0.0024) {
-              packets.push({ a: n, b: m, t: 0, speed: 0.012 + Math.random() * 0.018 });
+              if (!reducedMotion && !backgroundPaused && packets.length < 18 && Math.random() < 0.0024) {
+                packets.push({ a: n, b: m, t: 0, speed: 0.012 + Math.random() * 0.018 });
+              }
             }
           }
         }
@@ -942,28 +1435,174 @@
         ctx.shadowBlur = 0;
       }
 
-      if (!reducedMotion) requestAnimationFrame(tick);
+      drawBurstParticles(ms);
+
+      if (!reducedMotion && !backgroundPaused) requestAnimationFrame(tick);
+    }
+
+    function pauseBackground() {
+      backgroundPaused = true;
+    }
+
+    function resumeBackground() {
+      backgroundPaused = false;
+      if (introPhase === 'idle') requestAnimationFrame(tick);
+    }
+
+    function forceConverge(cx, cy, duration) {
+      convergeOverride = { cx, cy, progress: 0, duration, startTime: performance.now() };
+      introPhase = 'converge';
+
+      function updateConverge(ms) {
+        if (!convergeOverride) return;
+        const elapsed = ms - convergeOverride.startTime;
+        convergeOverride.progress = Math.min(elapsed / duration, 1);
+        if (convergeOverride.progress >= 1) {
+          convergeOverride = null;
+          introPhase = 'idle';
+        } else {
+          requestAnimationFrame(updateConverge);
+        }
+      }
+      requestAnimationFrame(updateConverge);
+    }
+
+    function triggerBurst(cx, cy) {
+      introPhase = 'burst';
+      burstParticles = [];
+      const particleCount = 36;
+      for (let i = 0; i < particleCount; i++) {
+        const angle = (i / particleCount) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+        const isShockwave = i % 3 === 0;
+        burstParticles.push({
+          angle,
+          dist: 50 + Math.random() * 200,
+          r: isShockwave ? 2 : 1.5 + Math.random() * 2,
+          alpha: isShockwave ? 0.8 : 0.9,
+          duration: isShockwave ? 500 : 400 + Math.random() * 300,
+          t: 0,
+          isShockwave
+        });
+      }
+      setTimeout(() => { introPhase = 'idle'; }, 600);
+    }
+
+    function setIntroPhase(phase) {
+      introPhase = phase;
     }
 
     tick();
-  }
-  initBackgroundNetwork();
 
-  // --- 11. Hero Entrance Animation ---
-  if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    window.gsap.from('.hero__identity, .hero__title, .hero__sub', {
-      y: 18,
-      opacity: 0,
-      duration: 0.65,
-      stagger: 0.1,
-      ease: 'power3.out'
-    });
+    return {
+      pauseBackground,
+      resumeBackground,
+      forceConverge,
+      triggerBurst,
+      setIntroPhase,
+      get canvas() { return canvas; }
+    };
   }
+  backgroundNetwork = initBackgroundNetwork();
+
+  // --- 11. Fast Hacker-Style Boot Intro + Smooth Reveal ---
+  function initCinematicIntro() {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const consoleIntro = $('#consoleIntro');
+    const consoleOutput = $('#consoleOutput');
+    const consoleProgressBar = $('#consoleProgressBar');
+    const consoleSkip = $('#consoleSkip');
+
+    if (!consoleIntro || !consoleOutput) {
+      showHeroAndDock();
+      return;
+    }
+
+    document.body.classList.add('console-active');
+    let finished = false;
+    const timers = [];
+
+    const lines = [
+      { text: '> ssh keremcan@portfolio.dev -p 443', cls: 'cmd', delay: 60 },
+      { text: '[OK] TLS handshake & kernel_init... 12ms', cls: 'ok', delay: 320 },
+      { text: '[OK] Decrypting modules: C# / .NET / UI... 100%', cls: 'ok', delay: 640 },
+      { text: '> ACCESS GRANTED — Welcome.', cls: 'grant', delay: 980 }
+    ];
+
+    function finishIntro() {
+      if (finished) return;
+      finished = true;
+      timers.forEach((id) => clearTimeout(id));
+      document.removeEventListener('keydown', onKeydown);
+      if (consoleSkip) consoleSkip.removeEventListener('click', finishIntro);
+
+      consoleIntro.classList.add('is-fading');
+      document.body.classList.remove('console-active');
+
+      setTimeout(() => {
+        consoleIntro.remove();
+      }, 340);
+
+      showHeroAndDock();
+    }
+
+    function onKeydown(e) {
+      if (e.key === 'Escape') finishIntro();
+    }
+
+    if (consoleSkip) consoleSkip.addEventListener('click', finishIntro);
+    document.addEventListener('keydown', onKeydown);
+
+    if (consoleProgressBar) {
+      requestAnimationFrame(() => {
+        consoleProgressBar.style.width = '100%';
+      });
+    }
+
+    lines.forEach((item) => {
+      const id = setTimeout(() => {
+        if (finished) return;
+        const lineEl = document.createElement('div');
+        lineEl.className = `console-line ${item.cls}`;
+        lineEl.textContent = item.text;
+        consoleOutput.appendChild(lineEl);
+        sfx.type();
+      }, item.delay);
+      timers.push(id);
+    });
+
+    timers.push(setTimeout(() => {
+      sfx.success();
+      finishIntro();
+    }, 1550));
+
+    function showHeroAndDock() {
+      document.body.classList.add('intro-done');
+      if (typeof window.gsap !== 'undefined' && !reducedMotion) {
+        window.gsap.from('.hero__identity, .hero__title, .hero__sub', {
+          y: 18,
+          opacity: 0,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: 'power3.out'
+        });
+        window.gsap.from('.dock__item, .hero__mobile-app', {
+          y: 26,
+          opacity: 0,
+          stagger: 0.025,
+          duration: 0.45,
+          ease: 'back.out(1.5)',
+          delay: 0.06
+        });
+      }
+    }
+  }
+
+  initCinematicIntro();
 
   // Boot & Hash Routing
   applyLanguage(state.lang);
 
-  const validViews = new Set(['home', 'kartist', 'ritma', 'menzilim', 'smartorganizer', 'about', 'profile']);
+  const validViews = new Set(['home', 'kartist', 'ritma', 'menzilim', 'smartorganizer', 'about', 'profile', 'contact']);
   function syncFromHash() {
     const h = window.location.hash.replace('#', '');
     const target = validViews.has(h) ? h : 'home';
@@ -977,74 +1616,6 @@
     syncFromHash();
   }
 
-  // --- 12. Console Boot Intro (Terminal-style startup) ---
-  (function consoleIntro() {
-    const consoleEl = $('#console-intro');
-    if (!consoleEl) return;
-
-    const output = $('#consoleOutput');
-    if (!output) return;
-
-    const isTr = document.documentElement.lang === 'tr';
-
-    const lines = [
-      { text: 'initializing kernel...', delay: 220 },
-      { text: '[OK] core modules loaded', delay: 280 },
-      { text: 'scanning network interfaces...', delay: 220 },
-      { text: '[OK] port 8080 secure', delay: 320 },
-      { text: 'loading portfolio assets...', delay: 240 },
-      { text: '[OK] assets/ -> 14.2 MB', delay: 280 },
-      { text: 'authenticating user: Keremcan Ataş', delay: 280 },
-      { text: '[OK] access granted', delay: 220 },
-      { text: 'launching interface...', delay: 320 },
-      { text: isTr ? 'sisteme giris yapiliyor' : 'entering system...', delay: 400 },
-    ];
-
-    document.body.classList.add('console-active');
-
-    let idx = 0;
-    let charIdx = 0;
-    let timer = null;
-
-    function typeLine() {
-      if (idx >= lines.length) {
-        setTimeout(endConsole, 400);
-        return;
-      }
-
-      const line = lines[idx];
-      const div = document.createElement('div');
-      div.className = 'console-line';
-      output.appendChild(div);
-      output.scrollTop = output.scrollHeight;
-
-      charIdx = 0;
-      timer = setInterval(() => {
-        sfx.type();
-        div.textContent += line.text[charIdx];
-        charIdx++;
-        output.scrollTop = output.scrollHeight;
-
-        if (charIdx >= line.text.length) {
-          clearInterval(timer);
-          timer = null;
-          idx++;
-          setTimeout(typeLine, line.delay);
-        }
-      }, 25);
-    }
-
-    setTimeout(typeLine, 100);
-
-    function endConsole() {
-      if (timer) clearInterval(timer);
-      consoleEl.classList.add('is-fading');
-      setTimeout(() => {
-        consoleEl.style.display = 'none';
-        document.body.classList.remove('console-active');
-      }, 300);
-    }
-  })();
   // --- 13. Location, Time & Weather Widget (Left side, home view) ---
   (function initLocationWeather() {
     const widget = $('#locationWidget');
@@ -1058,19 +1629,16 @@
 
     if (!widget) return;
 
-    // OpenWeatherMap API key — ücretsiz anahtar için: https://openweathermap.org/api
-    const WEATHER_API_KEY = 'f074d8cb3db307d6fc7cf04f179d1d88';
-
-    const weatherIcons = {
-      '01d': '☀️', '01n': '🌙',
-      '02d': '⛅', '02n': '☁️',
-      '03d': '☁️', '03n': '☁️',
-      '04d': '☁️', '04n': '☁️',
-      '09d': '🌧️', '09n': '🌧️',
-      '10d': '🌦️', '10n': '🌧️',
-      '11d': '⛈️', '11n': '⛈️',
-      '13d': '🌨️', '13n': '🌨️',
-      '50d': '🌫️', '50n': '🌫️',
+    const wmoWeatherMap = (code, isDay, tr) => {
+      if (code === 0) return { icon: isDay ? '☀️' : '🌙', text: tr ? 'Açık' : 'Clear' };
+      if (code <= 2) return { icon: isDay ? '⛅' : '☁️', text: tr ? 'Parçalı Bulutlu' : 'Partly Cloudy' };
+      if (code === 3) return { icon: '☁️', text: tr ? 'Bulutlu' : 'Overcast' };
+      if (code === 45 || code === 48) return { icon: '🌫️', text: tr ? 'Sisli' : 'Foggy' };
+      if (code >= 51 && code <= 67) return { icon: '🌧️', text: tr ? 'Yağmurlu' : 'Rainy' };
+      if (code >= 71 && code <= 77) return { icon: '🌨️', text: tr ? 'Karlı' : 'Snowy' };
+      if (code >= 80 && code <= 82) return { icon: '🌦️', text: tr ? 'Sağanak' : 'Showers' };
+      if (code >= 95) return { icon: '⛈️', text: tr ? 'Fırtınalı' : 'Thunderstorm' };
+      return { icon: '☁️', text: tr ? 'Bulutlu' : 'Cloudy' };
     };
 
     const weekdaysTr = ['Pazar', 'Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'];
@@ -1078,77 +1646,80 @@
     const monthsTr = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
     const monthsEn = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-    const isTr = document.documentElement.lang === 'tr';
-    const weekdays = isTr ? weekdaysTr : weekdaysEn;
-    const months = isTr ? monthsTr : monthsEn;
+    const isTrLang = () => (localStorage.getItem('portfolio_lang') || document.documentElement.lang || 'tr') === 'tr';
 
-    let lat = 0, lon = 0;
-    let cityName = 'Konum';
-    let countryName = '';
+    let lat = 40.8356, lon = 29.8967;
+    let cityName = isTrLang() ? 'Çayırova' : 'Cayirova';
+    let countryName = isTrLang() ? 'Türkiye' : 'Turkey';
 
     // 1. Konum (navigator.geolocation — tarayıcı yerleşik, API anahtarı gerektirmez)
     async function fetchLocation() {
+      const tr = isTrLang();
       if (!navigator.geolocation) {
-        if (cityEl) cityEl.textContent = isTr ? 'Konum erişimi desteklenmiyor' : 'Geolocation not supported';
-        if (countryEl) countryEl.textContent = '';
+        if (cityEl) cityEl.textContent = cityName;
+        if (countryEl) countryEl.textContent = countryName;
+        fetchWeather(lat, lon);
         return;
       }
       try {
         const pos = await new Promise((resolve, reject) => {
           navigator.geolocation.getCurrentPosition(resolve, reject, {
             enableHighAccuracy: true,
-            timeout: 5000,
-            maximumAge: 0
+            timeout: 4500,
+            maximumAge: 60000
           });
         });
         lat = pos.coords.latitude;
         lon = pos.coords.longitude;
-        // Reverse geocoding: try a free, CORS-friendly endpoint; fallback to generic labels
         try {
-          const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${isTr ? 'tr' : 'en'}`);
+          const res = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${tr ? 'tr' : 'en'}`);
           const data = await res.json();
-          if (data.city) cityName = data.city;
+          if (data.city || data.locality) cityName = data.city || data.locality;
           if (data.countryName) countryName = data.countryName;
-        } catch (_) {
-          // keep fallback labels
-        }
+        } catch (_) {}
         if (cityEl) cityEl.textContent = cityName;
         if (countryEl) countryEl.textContent = countryName;
         fetchWeather(lat, lon);
       } catch (e) {
-        // Geolocation reddedildi veya engellendi → varsayılan konuma düş (Çayırova, Kocaeli)
         lat = 40.8356;
         lon = 29.8967;
-        cityName = isTr ? 'Çayırova' : 'Cayirova';
-        countryName = isTr ? 'Türkiye' : 'Turkey';
+        cityName = tr ? 'Çayırova' : 'Cayirova';
+        countryName = tr ? 'Türkiye' : 'Turkey';
         if (cityEl) cityEl.textContent = cityName;
         if (countryEl) countryEl.textContent = countryName;
         fetchWeather(lat, lon);
       }
     }
 
-    // 2. Hava durumu (OpenWeatherMap)
-    async function fetchWeather(lat, lon) {
-      if (!WEATHER_API_KEY || WEATHER_API_KEY === 'YOUR_OPENWEATHERMAP_API_KEY') {
-        if (tempEl) tempEl.textContent = '--°C';
-        if (condEl) condEl.textContent = isTr ? 'API anahtarı gerekli' : 'API key required';
-        return;
-      }
+    // 2. Hava durumu (Open-Meteo — tamamen ücretsiz, API anahtarı gerektirmez)
+    let weatherReqId = 0;
+    async function fetchWeather(latVal, lonVal) {
+      const reqId = ++weatherReqId;
+      const tr = isTrLang();
       try {
         const res = await fetch(
-          `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&lang=${isTr ? 'tr' : 'en'}&appid=${WEATHER_API_KEY}`
+          `https://api.open-meteo.com/v1/forecast?latitude=${latVal}&longitude=${lonVal}&current=temperature_2m,weather_code,is_day&timezone=auto`
         );
         const data = await res.json();
-        if (tempEl) tempEl.textContent = Math.round(data.main.temp) + '°C';
-        if (condEl) condEl.textContent = data.weather[0].description;
-        if (iconEl) iconEl.textContent = weatherIcons[data.weather[0].icon] || '☁️';
+        if (reqId !== weatherReqId) return;
+        if (data && data.current) {
+          const temp = Math.round(data.current.temperature_2m);
+          const info = wmoWeatherMap(data.current.weather_code, data.current.is_day === 1, tr);
+          if (tempEl) tempEl.textContent = `${temp}°C`;
+          if (condEl) condEl.textContent = info.text;
+          if (iconEl) iconEl.textContent = info.icon;
+        }
       } catch (e) {
-        console.warn('Weather fetch failed:', e);
+        if (reqId !== weatherReqId) return;
+        if (condEl) condEl.textContent = tr ? 'Hava durumu alınamadı' : 'Weather unavailable';
       }
     }
 
     // 3. Saat & güncelleme
     function updateTime() {
+      const tr = isTrLang();
+      const weekdays = tr ? weekdaysTr : weekdaysEn;
+      const months = tr ? monthsTr : monthsEn;
       const now = new Date();
       const h = String(now.getHours()).padStart(2, '0');
       const m = String(now.getMinutes()).padStart(2, '0');
@@ -1157,18 +1728,22 @@
       const wd = weekdays[now.getDay()];
       const mo = months[now.getMonth()];
       const d = now.getDate();
-      if (dateEl) dateEl.textContent = isTr ? `${wd}, ${d} ${mo}` : `${wd}, ${mo} ${d}`;
+      if (dateEl) dateEl.textContent = tr ? `${wd}, ${d} ${mo}` : `${wd}, ${mo} ${d}`;
     }
 
     updateTime();
     setInterval(updateTime, 1000);
-
     fetchLocation();
 
+    window.addEventListener('languageChanged', () => {
+      updateTime();
+      fetchWeather(lat, lon);
+    });
+
     // Widget hazır olduğunda body'ye class ekle (CSS animasyonu için)
-    setTimeout(() => {
+    requestAnimationFrame(() => {
       document.body.classList.add('home-ready');
-    }, 800);
+    });
   })();
 })();
 
@@ -1215,12 +1790,20 @@
     windowEl.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
+      window.dispatchEvent(new CustomEvent('widget:open', { detail: { source: 'chatbot' } }));
       unread = 0;
       if (badgeEl) badgeEl.textContent = '0';
+      if (messagesEl.children.length === 0) {
+        setTimeout(() => addMessage(T('chat.welcome'), false), 140);
+      }
       scrollToBottom();
       setTimeout(() => inputEl.focus(), 100);
     }
   }
+
+  window.addEventListener('widget:open', (e) => {
+    if (e.detail?.source !== 'chatbot' && isOpen) setOpen(false);
+  });
 
   toggle.addEventListener('click', () => setOpen(!isOpen));
   closeBtn.addEventListener('click', () => setOpen(false));
@@ -1260,6 +1843,8 @@
     const t = userText.toLowerCase();
 
     const keywords = [
+      { keys: ['siber', 'güvenlik', 'ağ', 'network', 'cyber', 'security', 'firewall', 'switch', 'vlan', 'linux', 'owasp'], replyKey: 'chat.reply.cyber' },
+      { keys: ['teknoloji', 'beceri', 'dil', 'stack', 'skill', 'tech'], replyKey: 'chat.reply.skills' },
       { keys: ['kim', 'nasılsın', 'merhaba', 'selam', 'who', 'hello', 'hi', 'how are you'], replyKey: 'chat.reply.who' },
       { keys: ['proje', 'çalışma', 'project', 'portfolio', 'iş'], replyKey: 'chat.reply.projects' },
       { keys: ['iletişim', 'mail', 'e-posta', 'telefon', 'contact', 'email', 'phone'], replyKey: 'chat.reply.contact' },
@@ -1280,12 +1865,18 @@
     }
   }
 
-  // Welcome message on first open
-  toggle.addEventListener('click', () => {
-    if (!isOpen && messagesEl.children.length === 0) {
-      setTimeout(() => addMessage(T('chat.welcome'), false), 200);
-    }
-  });
+  // Quick-reply chips
+  const quickReplies = $('#chatbotQuickReplies');
+  if (quickReplies) {
+    quickReplies.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chatbot__chip');
+      if (!chip) return;
+      const text = chip.textContent.trim();
+      if (!text) return;
+      addMessage(text, true);
+      setTimeout(() => botReply(text), 260);
+    });
+  }
 
   // Initial language refresh
   refreshTexts();
@@ -1321,10 +1912,26 @@
     isOpen = open;
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
+    if (open) {
+      window.dispatchEvent(new CustomEvent('widget:open', { detail: { source: 'spotify' } }));
+    }
   }
 
-  toggle.addEventListener('click', () => setOpen(!isOpen));
+  window.addEventListener('widget:open', (e) => {
+    if (e.detail?.source !== 'spotify' && isOpen) setOpen(false);
+  });
+
+  toggle.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(!isOpen);
+  });
   closeBtn.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('click', (e) => {
+    if (isOpen && !panel.contains(e.target) && !toggle.contains(e.target)) {
+      setOpen(false);
+    }
+  });
 
   // ESC tuşu ile kapat
   document.addEventListener('keydown', (e) => {

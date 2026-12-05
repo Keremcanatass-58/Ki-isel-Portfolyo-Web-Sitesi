@@ -32,3 +32,6 @@ coverage/
 # Misc
 *.tmp
 *.temp
+
+# Local agent plans
+.kilo/
