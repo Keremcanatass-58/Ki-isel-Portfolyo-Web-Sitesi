@@ -1943,64 +1943,298 @@
 })();
 
 // =========================================================
-// SPECIAL DAYS & CULTURAL THEMES ENGINE (TR & WORLD)
+// SPECIAL DAYS & CULTURAL THEMES ENGINE (NEAREST DAY + ANIMATIONS)
 // =========================================================
 (function initSpecialDaysTheme() {
   const SPECIAL_THEMES = [
-    { id: 'newyear', month: 1, day: 1, accent: '#f59e0b', glow: 'rgba(245, 158, 11, 0.14)', tr: 'Mutlu Yıllar!', en: 'Happy New Year!', icon: '✨' },
-    { id: 'valentines', month: 2, day: 14, accent: '#ec4899', glow: 'rgba(236, 72, 153, 0.14)', tr: '14 Şubat Sevgililer Günü', en: "Happy Valentine's Day", icon: '💖' },
-    { id: 'womensday', month: 3, day: 8, accent: '#a855f7', glow: 'rgba(168, 85, 247, 0.14)', tr: '8 Mart Dünya Kadınlar Günü', en: "International Women's Day", icon: '💜' },
-    { id: 'canakkale', month: 3, day: 18, accent: '#991b1b', glow: 'rgba(153, 27, 27, 0.15)', tr: '18 Mart Çanakkale Zaferi', en: 'March 18 Çanakkale Victory', icon: '🇹🇷' },
-    { id: 'earthday', month: 4, day: 22, accent: '#10b981', glow: 'rgba(16, 185, 129, 0.14)', tr: '22 Nisan Dünya Günü', en: 'Earth Day', icon: '🌍' },
-    { id: '23nisan', month: 4, day: 23, accent: '#ef4444', glow: 'rgba(239, 68, 68, 0.15)', tr: '23 Nisan Ulusal Egemenlik ve Çocuk Bayramı', en: 'April 23 National Sovereignty & Children’s Day', icon: '🇹🇷' },
-    { id: '1mayis', month: 5, day: 1, accent: '#f97316', glow: 'rgba(249, 115, 22, 0.14)', tr: '1 Mayıs Emek ve Dayanışma Günü', en: 'International Workers’ Day', icon: '🛠️' },
-    { id: '19mayis', month: 5, day: 19, accent: '#dc2626', glow: 'rgba(220, 38, 38, 0.15)', tr: '19 Mayıs Gençlik ve Spor Bayramı', en: 'May 19 Youth & Sports Day', icon: '🇹🇷' },
-    { id: '30agustos', month: 8, day: 30, accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.16)', tr: '30 Ağustos Zafer Bayramı', en: 'August 30 Victory Day', icon: '🇹🇷' },
-    { id: 'programmers', dayOfYear: 256, accent: '#22c55e', glow: 'rgba(34, 197, 94, 0.15)', tr: '256. Gün · Programcılar Günü', en: 'Day 256 · Programmers’ Day', icon: '💻' },
-    { id: '29ekim', month: 10, day: 29, accent: '#e11d48', glow: 'rgba(225, 29, 72, 0.16)', tr: '29 Ekim Cumhuriyet Bayramı', en: 'October 29 Republic Day', icon: '🇹🇷' },
-    { id: 'halloween', month: 10, day: 31, accent: '#f97316', glow: 'rgba(249, 115, 22, 0.16)', tr: '31 Ekim Cadılar Bayramı', en: 'Halloween', icon: '🎃' },
-    { id: '10kasim', month: 11, day: 10, accent: '#64748b', glow: 'rgba(100, 116, 139, 0.12)', tr: '10 Kasım · Saygı ve Özlemle', en: 'November 10 · In Memory of Atatürk', icon: '🖤' },
-    { id: 'teachers', month: 11, day: 24, accent: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.14)', tr: '24 Kasım Öğretmenler Günü', en: 'Teachers’ Day', icon: '📚' },
-    { id: 'cyber', month: 11, day: 30, accent: '#06b6d4', glow: 'rgba(6, 182, 212, 0.16)', tr: '30 Kasım Dünya Siber Güvenlik Günü', en: 'Computer Security Day', icon: '🛡️' },
-    { id: 'winter', month: 12, day: 25, accent: '#14b8a6', glow: 'rgba(20, 184, 166, 0.15)', tr: 'Mutlu Kış & Yeni Yıl Sezonu', en: 'Happy Holidays', icon: '❄️' }
+    { id: 'newyear', month: 1, day: 1, effect: 'snowfall', accent: '#38bdf8', glow: 'rgba(56, 189, 248, 0.16)', tr: 'Yılbaşı & Kış Teması', en: 'New Year & Winter Theme', exactTr: 'Mutlu Yıllar!', exactEn: 'Happy New Year!', icon: '❄️' },
+    { id: 'valentines', month: 2, day: 14, effect: 'petals', accent: '#ec4899', glow: 'rgba(236, 72, 153, 0.16)', tr: '14 Şubat Sevgililer Günü', en: "Valentine's Day Theme", exactTr: 'Sevgililer Günü Kutlu Olsun', exactEn: "Happy Valentine's Day!", icon: '💖' },
+    { id: 'womensday', month: 3, day: 8, effect: 'petals', accent: '#a855f7', glow: 'rgba(168, 85, 247, 0.16)', tr: '8 Mart Dünya Kadınlar Günü', en: "Women's Day Theme", exactTr: '8 Mart Dünya Kadınlar Günü', exactEn: "Happy International Women's Day!", icon: '💜' },
+    { id: 'canakkale', month: 3, day: 18, effect: 'fireworks', accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.16)', tr: '18 Mart Çanakkale Zaferi', en: 'March 18 Çanakkale Victory', exactTr: '18 Mart Çanakkale Zaferi Kutlu Olsun', exactEn: 'March 18 Çanakkale Victory', icon: '🇹🇷' },
+    { id: 'earthday', month: 4, day: 22, effect: 'fireflies', accent: '#10b981', glow: 'rgba(16, 185, 129, 0.16)', tr: '22 Nisan Dünya Günü', en: 'Earth Day Theme', exactTr: '22 Nisan Dünya Günü', exactEn: 'Happy Earth Day!', icon: '🌍' },
+    { id: '23nisan', month: 4, day: 23, effect: 'fireworks', accent: '#ef4444', glow: 'rgba(239, 68, 68, 0.16)', tr: '23 Nisan Ulusal Egemenlik', en: 'April 23 National Sovereignty', exactTr: '23 Nisan Kutlu Olsun!', exactEn: 'Happy April 23!', icon: '🇹🇷' },
+    { id: '1mayis', month: 5, day: 1, effect: 'fireflies', accent: '#f97316', glow: 'rgba(249, 115, 22, 0.15)', tr: '1 Mayıs Emek ve Dayanışma', en: "Workers' Day Theme", exactTr: '1 Mayıs Kutlu Olsun', exactEn: "Happy Workers' Day", icon: '🛠️' },
+    { id: '19mayis', month: 5, day: 19, effect: 'fireworks', accent: '#dc2626', glow: 'rgba(220, 38, 38, 0.17)', tr: '19 Mayıs Gençlik ve Spor', en: 'May 19 Youth & Sports Day', exactTr: '19 Mayıs Kutlu Olsun!', exactEn: 'Happy May 19!', icon: '🇹🇷' },
+    { id: '30agustos', month: 8, day: 30, effect: 'fireworks', accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.18)', tr: '30 Ağustos Zafer Bayramı', en: 'August 30 Victory Day', exactTr: '30 Ağustos Zafer Bayramı Kutlu Olsun!', exactEn: 'Happy Victory Day!', icon: '🇹🇷' },
+    { id: 'programmers', dayOfYear: 256, effect: 'matrix', accent: '#22c55e', glow: 'rgba(34, 197, 94, 0.16)', tr: 'Programcılar Günü (256. Gün)', en: "Programmers' Day (Day 256)", exactTr: 'Programcılar Günü Kutlu Olsun!', exactEn: "Happy Programmers' Day!", icon: '💻' },
+    { id: '29ekim', month: 10, day: 29, effect: 'fireworks', accent: '#e11d48', glow: 'rgba(225, 29, 72, 0.18)', tr: '29 Ekim Cumhuriyet Bayramı', en: 'October 29 Republic Day', exactTr: '29 Ekim Cumhuriyet Bayramı Kutlu Olsun!', exactEn: 'Happy Republic Day!', icon: '🇹🇷' },
+    { id: 'halloween', month: 10, day: 31, effect: 'embers', accent: '#f97316', glow: 'rgba(249, 115, 22, 0.18)', tr: '31 Ekim Cadılar Bayramı', en: 'Halloween Theme', exactTr: 'Mutlu Cadılar Bayramı!', exactEn: 'Happy Halloween!', icon: '🎃' },
+    { id: '10kasim', month: 11, day: 10, effect: 'respect', accent: '#64748b', glow: 'rgba(100, 116, 139, 0.13)', tr: '10 Kasım Atatürk’ü Anma', en: 'Nov 10 Remembrance', exactTr: 'Saygı ve Özlemle Anıyoruz', exactEn: 'With Respect and Remembrance', icon: '🖤' },
+    { id: 'teachers', month: 11, day: 24, effect: 'fireflies', accent: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.15)', tr: '24 Kasım Öğretmenler Günü', en: "Teachers' Day Theme", exactTr: 'Öğretmenler Günü Kutlu Olsun!', exactEn: "Happy Teachers' Day!", icon: '📚' },
+    { id: 'cyber', month: 11, day: 30, effect: 'matrix', accent: '#06b6d4', glow: 'rgba(6, 182, 212, 0.18)', tr: 'Dünya Siber Güvenlik Günü', en: 'Cybersecurity Day Theme', exactTr: 'Dünya Siber Güvenlik Günü!', exactEn: 'Happy Computer Security Day!', icon: '🛡️' }
   ];
 
-  function getDayOfYear(date) {
-    const start = new Date(date.getFullYear(), 0, 0);
-    const diff = date - start;
-    return Math.floor(diff / (1000 * 60 * 60 * 24));
+  function getThemeTargetDate(theme, year) {
+    if (theme.dayOfYear) {
+      return new Date(year, 0, theme.dayOfYear);
+    }
+    return new Date(year, theme.month - 1, theme.day);
   }
 
-  function findActiveTheme(overrideId) {
+  function getNearestSpecialTheme(overrideId) {
     if (overrideId) {
-      return SPECIAL_THEMES.find((t) => t.id === overrideId) || null;
+      const found = SPECIAL_THEMES.find((t) => t.id === overrideId);
+      if (found) return { theme: found, daysUntil: 0, isExact: false };
     }
     const now = new Date();
-    const m = now.getMonth() + 1;
-    const d = now.getDate();
-    const doy = getDayOfYear(now);
-    return SPECIAL_THEMES.find((t) => (t.month === m && t.day === d) || (t.dayOfYear && t.dayOfYear === doy)) || null;
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let best = null;
+    let minDiff = Infinity;
+
+    SPECIAL_THEMES.forEach((theme) => {
+      let target = getThemeTargetDate(theme, today.getFullYear());
+      if (target < today) {
+        target = getThemeTargetDate(theme, today.getFullYear() + 1);
+      }
+      const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+      if (diffDays < minDiff) {
+        minDiff = diffDays;
+        best = theme;
+      }
+    });
+
+    return { theme: best || SPECIAL_THEMES[0], daysUntil: minDiff, isExact: minDiff === 0 };
   }
 
-  let badgeEl = null;
+  // --- Dedicated Special Day Canvas Animation Engine ---
+  const canvas = document.getElementById('specialThemeCanvas');
+  const ctx = canvas ? canvas.getContext('2d') : null;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let animId = null;
+  let currentEffect = null;
+  let w = 0;
+  let h = 0;
+  let items = [];
+  let fireworks = [];
+  let sparks = [];
 
-  function applySpecialTheme(theme) {
-    const root = document.documentElement;
-    if (!theme) {
-      root.style.removeProperty('--stack-accent');
-      root.style.removeProperty('--special-glow');
-      document.body.removeAttribute('data-special-theme');
-      if (badgeEl) badgeEl.remove();
-      badgeEl = null;
-      return;
+  function resizeSpecialCanvas() {
+    if (!canvas || !ctx) return;
+    const dpr = window.innerWidth < 720 ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    canvas.style.width = `${w}px`;
+    canvas.style.height = `${h}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function seedEffect(effect) {
+    if (!canvas || !ctx || reducedMotion) return;
+    resizeSpecialCanvas();
+    const isMobile = w < 720;
+    items = [];
+    fireworks = [];
+    sparks = [];
+
+    if (effect === 'snowfall') {
+      const count = isMobile ? 36 : 64;
+      for (let i = 0; i < count; i++) {
+        items.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.4 + Math.random() * 2.8,
+          vy: 0.45 + Math.random() * 1.1,
+          vx: (Math.random() - 0.5) * 0.4,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.35 + Math.random() * 0.55,
+          gold: i % 6 === 0
+        });
+      }
+    } else if (effect === 'matrix') {
+      const cols = Math.floor(w / (isMobile ? 28 : 24));
+      for (let i = 0; i < cols; i++) {
+        items.push({
+          x: i * (isMobile ? 28 : 24) + 8,
+          y: Math.random() * h,
+          vy: 1.1 + Math.random() * 1.8,
+          char: Math.random() > 0.5 ? '1' : '0',
+          alpha: 0.14 + Math.random() * 0.22
+        });
+      }
+    } else if (effect === 'petals' || effect === 'respect') {
+      const count = isMobile ? 22 : 38;
+      for (let i = 0; i < count; i++) {
+        items.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          size: 3 + Math.random() * 4.5,
+          vy: effect === 'respect' ? (0.35 + Math.random() * 0.6) : -(0.45 + Math.random() * 0.75),
+          phase: Math.random() * Math.PI * 2,
+          rot: Math.random() * Math.PI * 2,
+          alpha: 0.25 + Math.random() * 0.45
+        });
+      }
+    } else if (effect === 'fireflies' || effect === 'embers') {
+      const count = isMobile ? 26 : 44;
+      for (let i = 0; i < count; i++) {
+        items.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 1.5 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: effect === 'embers' ? -(0.5 + Math.random() * 1.1) : (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.3 + Math.random() * 0.55
+        });
+      }
     }
+  }
+
+  function spawnFirework() {
+    const cx = w * (0.15 + Math.random() * 0.7);
+    const cy = h * (0.15 + Math.random() * 0.35);
+    const colors = ['#ef4444', '#fbbf24', '#ffffff', '#f43f5e'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = w < 720 ? 18 : 28;
+    for (let i = 0; i < count; i++) {
+      const angle = (i / count) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+      const speed = 1.1 + Math.random() * 2.4;
+      sparks.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: 1,
+        decay: 0.015 + Math.random() * 0.012,
+        color
+      });
+    }
+  }
+
+  function renderSpecialFrame(ms) {
+    if (!ctx || !currentEffect || reducedMotion) return;
+    ctx.clearRect(0, 0, w, h);
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+
+    if (currentEffect === 'snowfall') {
+      items.forEach((p) => {
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(ms * 0.001 + p.phase) * 0.35;
+        if (p.y > h + 10) { p.y = -10; p.x = Math.random() * w; }
+        if (p.x > w + 10) p.x = -10;
+        if (p.x < -10) p.x = w + 10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        if (p.gold) {
+          ctx.fillStyle = `rgba(251, 191, 36, ${p.alpha})`;
+        } else {
+          ctx.fillStyle = isDark
+            ? `rgba(224, 242, 254, ${p.alpha})`
+            : `rgba(56, 189, 248, ${p.alpha * 0.75})`;
+        }
+        ctx.fill();
+      });
+    } else if (currentEffect === 'matrix') {
+      ctx.font = '600 12px Consolas, monospace';
+      const accent = getComputedStyle(document.documentElement).getPropertyValue('--stack-accent').trim() || '#22c55e';
+      items.forEach((col) => {
+        col.y += col.vy;
+        if (col.y > h + 20) {
+          col.y = -20;
+          col.char = Math.random() > 0.5 ? '1' : '0';
+        }
+        ctx.globalAlpha = col.alpha;
+        ctx.fillStyle = accent;
+        ctx.fillText(col.char, col.x, col.y);
+      });
+      ctx.globalAlpha = 1;
+    } else if (currentEffect === 'fireworks') {
+      if (Math.random() < 0.032 && sparks.length < 140) {
+        spawnFirework();
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.vy += 0.028;
+        s.life -= s.decay;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = s.life * 0.85;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    } else if (currentEffect === 'petals' || currentEffect === 'respect') {
+      const color = currentEffect === 'respect'
+        ? (isDark ? '148, 163, 184' : '100, 116, 139')
+        : (document.body.getAttribute('data-special-theme') === 'womensday' ? '168, 85, 247' : '236, 72, 153');
+      items.forEach((p) => {
+        p.y += p.vy;
+        p.x += Math.sin(ms * 0.0012 + p.phase) * 0.45;
+        p.rot += 0.012;
+        if (p.vy < 0 && p.y < -15) { p.y = h + 15; p.x = Math.random() * w; }
+        if (p.vy > 0 && p.y > h + 15) { p.y = -15; p.x = Math.random() * w; }
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = `rgba(${color}, ${p.alpha})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+    } else if (currentEffect === 'fireflies' || currentEffect === 'embers') {
+      const color = currentEffect === 'embers' ? '249, 115, 22' : '16, 185, 129';
+      items.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.y > h + 10) p.y = -10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        const glow = p.alpha * (0.55 + 0.45 * Math.sin(ms * 0.003 + p.phase));
+        ctx.fillStyle = `rgba(${color}, ${glow})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    animId = requestAnimationFrame(renderSpecialFrame);
+  }
+
+  function startEffect(effect) {
+    if (animId) cancelAnimationFrame(animId);
+    animId = null;
+    currentEffect = effect;
+    if (!canvas || !ctx || reducedMotion || !effect) return;
+    seedEffect(effect);
+    animId = requestAnimationFrame(renderSpecialFrame);
+  }
+
+  window.addEventListener('resize', () => {
+    if (currentEffect) seedEffect(currentEffect);
+  });
+
+  let badgeEl = null;
+  let activeInfo = null;
+
+  function applySpecialTheme(info) {
+    activeInfo = info;
+    const { theme, daysUntil, isExact } = info;
+    const root = document.documentElement;
 
     root.style.setProperty('--stack-accent', theme.accent);
     root.style.setProperty('--special-glow', theme.glow);
     document.body.setAttribute('data-special-theme', theme.id);
+    document.body.setAttribute('data-special-effect', theme.effect);
+
+    startEffect(theme.effect);
 
     const lang = localStorage.getItem('portfolio_lang') || document.documentElement.lang || 'tr';
-    const label = lang === 'en' ? theme.en : theme.tr;
+    const isEn = lang === 'en';
+    const titleText = isExact ? (isEn ? theme.exactEn : theme.exactTr) : (isEn ? theme.en : theme.tr);
+    const countdownText = !isExact && daysUntil > 0
+      ? (isEn ? ` · ${daysUntil}d` : ` · ${daysUntil} gün`)
+      : '';
 
     if (!badgeEl) {
       badgeEl = document.createElement('div');
@@ -2012,9 +2246,19 @@
 
     badgeEl.innerHTML = `
       <span class="special-day-pill__icon" aria-hidden="true">${theme.icon}</span>
-      <span class="special-day-pill__text">${label}</span>
-      <button type="button" class="special-day-pill__close" aria-label="Kapat">×</button>
+      <span class="special-day-pill__text">${titleText}${countdownText}</span>
+      <button type="button" class="special-day-pill__next" title="${isEn ? 'Next theme' : 'Tema değiştir'}" aria-label="${isEn ? 'Switch special theme' : 'Özel tema değiştir'}">↻</button>
+      <button type="button" class="special-day-pill__close" aria-label="${isEn ? 'Close' : 'Kapat'}">×</button>
     `;
+
+    const nextBtn = badgeEl.querySelector('.special-day-pill__next');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        const idx = SPECIAL_THEMES.findIndex((t) => t.id === theme.id);
+        const nextTheme = SPECIAL_THEMES[(idx + 1) % SPECIAL_THEMES.length];
+        applySpecialTheme({ theme: nextTheme, daysUntil: 0, isExact: true });
+      });
+    }
 
     const closeBtn = badgeEl.querySelector('.special-day-pill__close');
     if (closeBtn) {
@@ -2026,17 +2270,14 @@
   }
 
   const params = new URLSearchParams(window.location.search);
-  const initialTheme = findActiveTheme(params.get('special'));
-  applySpecialTheme(initialTheme);
+  applySpecialTheme(getNearestSpecialTheme(params.get('special')));
 
   window.addEventListener('languageChanged', () => {
-    const activeId = document.body.getAttribute('data-special-theme');
-    if (activeId && badgeEl) {
-      applySpecialTheme(findActiveTheme(activeId));
+    if (activeInfo && badgeEl) {
+      applySpecialTheme(activeInfo);
     }
   });
 
-  // Expose helper for instant previewing (e.g. previewSpecialDay('29ekim'))
-  window.previewSpecialDay = (id) => applySpecialTheme(findActiveTheme(id));
+  window.previewSpecialDay = (id) => applySpecialTheme(getNearestSpecialTheme(id));
   window.SPECIAL_DAYS_LIST = SPECIAL_THEMES.map((t) => t.id);
 })();

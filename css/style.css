@@ -3917,3 +3917,53 @@ body:not([data-view="home"]) .special-day-pill {
     max-width: calc(100vw - 165px);
   }
 }
+
+/* Special Theme Animation Canvas & Theme-Specific Design Accents */
+.special-theme-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.special-day-pill__next {
+  appearance: none;
+  border: 0;
+  background: color-mix(in srgb, var(--stack-accent) 16%, transparent);
+  color: var(--stack-accent);
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.special-day-pill__next:hover {
+  transform: rotate(90deg);
+}
+
+/* Theme-specific surface accents */
+body[data-special-theme="newyear"] .dock,
+body[data-special-theme="newyear"] .location-card,
+body[data-special-theme="newyear"] .site-switcher {
+  border-color: rgba(56, 189, 248, 0.34);
+  box-shadow: 0 14px 36px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+body[data-special-effect="fireworks"] .dock,
+body[data-special-effect="fireworks"] .location-card {
+  border-color: rgba(225, 29, 72, 0.36);
+  box-shadow: 0 14px 36px rgba(225, 29, 72, 0.12), inset 0 1px 0 rgba(251, 191, 36, 0.22);
+}
+
+body[data-special-effect="matrix"] .dock,
+body[data-special-effect="matrix"] .site-switcher {
+  border-color: rgba(34, 197, 94, 0.36);
+  box-shadow: 0 12px 34px rgba(34, 197, 94, 0.14);
+}
