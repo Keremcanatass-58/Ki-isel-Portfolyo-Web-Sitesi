@@ -1950,17 +1950,17 @@
     { id: 'newyear', month: 1, day: 1, effect: 'snowfall', accent: '#38bdf8', glow: 'rgba(56, 189, 248, 0.16)', tr: 'Yılbaşı & Kış Teması', en: 'New Year & Winter Theme', exactTr: 'Mutlu Yıllar!', exactEn: 'Happy New Year!', icon: '❄️' },
     { id: 'valentines', month: 2, day: 14, effect: 'petals', accent: '#ec4899', glow: 'rgba(236, 72, 153, 0.16)', tr: '14 Şubat Sevgililer Günü', en: "Valentine's Day Theme", exactTr: 'Sevgililer Günü Kutlu Olsun', exactEn: "Happy Valentine's Day!", icon: '💖' },
     { id: 'womensday', month: 3, day: 8, effect: 'petals', accent: '#a855f7', glow: 'rgba(168, 85, 247, 0.16)', tr: '8 Mart Dünya Kadınlar Günü', en: "Women's Day Theme", exactTr: '8 Mart Dünya Kadınlar Günü', exactEn: "Happy International Women's Day!", icon: '💜' },
-    { id: 'canakkale', month: 3, day: 18, effect: 'fireworks', accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.16)', tr: '18 Mart Çanakkale Zaferi', en: 'March 18 Çanakkale Victory', exactTr: '18 Mart Çanakkale Zaferi Kutlu Olsun', exactEn: 'March 18 Çanakkale Victory', icon: '🇹🇷' },
+    { id: 'canakkale', month: 3, day: 18, turkish: true, effect: 'fireworks', accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.16)', tr: '18 Mart Çanakkale Zaferi', en: 'March 18 Çanakkale Victory', exactTr: '18 Mart Çanakkale Zaferi · Mustafa Kemal Atatürk', exactEn: 'March 18 Çanakkale Victory · Atatürk', quote: 'Çanakkale Geçilmez — M. Kemal Atatürk', icon: '🇹🇷' },
     { id: 'earthday', month: 4, day: 22, effect: 'fireflies', accent: '#10b981', glow: 'rgba(16, 185, 129, 0.16)', tr: '22 Nisan Dünya Günü', en: 'Earth Day Theme', exactTr: '22 Nisan Dünya Günü', exactEn: 'Happy Earth Day!', icon: '🌍' },
-    { id: '23nisan', month: 4, day: 23, effect: 'fireworks', accent: '#ef4444', glow: 'rgba(239, 68, 68, 0.16)', tr: '23 Nisan Ulusal Egemenlik', en: 'April 23 National Sovereignty', exactTr: '23 Nisan Kutlu Olsun!', exactEn: 'Happy April 23!', icon: '🇹🇷' },
+    { id: '23nisan', month: 4, day: 23, turkish: true, effect: 'fireworks', accent: '#ef4444', glow: 'rgba(239, 68, 68, 0.16)', tr: '23 Nisan Ulusal Egemenlik', en: 'April 23 National Sovereignty', exactTr: '23 Nisan Kutlu Olsun · M. Kemal Atatürk', exactEn: 'Happy April 23 · Atatürk', quote: 'Egemenlik kayıtsız şartsız milletindir.', icon: '🇹🇷' },
     { id: '1mayis', month: 5, day: 1, effect: 'fireflies', accent: '#f97316', glow: 'rgba(249, 115, 22, 0.15)', tr: '1 Mayıs Emek ve Dayanışma', en: "Workers' Day Theme", exactTr: '1 Mayıs Kutlu Olsun', exactEn: "Happy Workers' Day", icon: '🛠️' },
-    { id: '19mayis', month: 5, day: 19, effect: 'fireworks', accent: '#dc2626', glow: 'rgba(220, 38, 38, 0.17)', tr: '19 Mayıs Gençlik ve Spor', en: 'May 19 Youth & Sports Day', exactTr: '19 Mayıs Kutlu Olsun!', exactEn: 'Happy May 19!', icon: '🇹🇷' },
-    { id: '30agustos', month: 8, day: 30, effect: 'fireworks', accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.18)', tr: '30 Ağustos Zafer Bayramı', en: 'August 30 Victory Day', exactTr: '30 Ağustos Zafer Bayramı Kutlu Olsun!', exactEn: 'Happy Victory Day!', icon: '🇹🇷' },
+    { id: '19mayis', month: 5, day: 19, turkish: true, effect: 'fireworks', accent: '#dc2626', glow: 'rgba(220, 38, 38, 0.17)', tr: '19 Mayıs Gençlik ve Spor', en: 'May 19 Youth & Sports Day', exactTr: '19 Mayıs Kutlu Olsun · M. Kemal Atatürk', exactEn: 'Happy May 19 · Atatürk', quote: 'Ey yükselen yeni nesil! İstikbal sizsiniz.', icon: '🇹🇷' },
+    { id: '30agustos', month: 8, day: 30, turkish: true, effect: 'fireworks', accent: '#b91c1c', glow: 'rgba(185, 28, 28, 0.18)', tr: '30 Ağustos Zafer Bayramı', en: 'August 30 Victory Day', exactTr: '30 Ağustos Zafer Bayramı · Atatürk', exactEn: 'Happy Victory Day · Atatürk', quote: 'Zafer, "Zafer benimdir" diyebilenindir.', icon: '🇹🇷' },
     { id: 'programmers', dayOfYear: 256, effect: 'matrix', accent: '#22c55e', glow: 'rgba(34, 197, 94, 0.16)', tr: 'Programcılar Günü (256. Gün)', en: "Programmers' Day (Day 256)", exactTr: 'Programcılar Günü Kutlu Olsun!', exactEn: "Happy Programmers' Day!", icon: '💻' },
-    { id: '29ekim', month: 10, day: 29, effect: 'fireworks', accent: '#e11d48', glow: 'rgba(225, 29, 72, 0.18)', tr: '29 Ekim Cumhuriyet Bayramı', en: 'October 29 Republic Day', exactTr: '29 Ekim Cumhuriyet Bayramı Kutlu Olsun!', exactEn: 'Happy Republic Day!', icon: '🇹🇷' },
+    { id: '29ekim', month: 10, day: 29, turkish: true, effect: 'fireworks', accent: '#e11d48', glow: 'rgba(225, 29, 72, 0.18)', tr: '29 Ekim Cumhuriyet Bayramı', en: 'October 29 Republic Day', exactTr: '29 Ekim Cumhuriyet Bayramı · Atatürk', exactEn: 'Happy Republic Day · Atatürk', quote: 'Cumhuriyet fazilettir — M. Kemal Atatürk', icon: '🇹🇷' },
     { id: 'halloween', month: 10, day: 31, effect: 'embers', accent: '#f97316', glow: 'rgba(249, 115, 22, 0.18)', tr: '31 Ekim Cadılar Bayramı', en: 'Halloween Theme', exactTr: 'Mutlu Cadılar Bayramı!', exactEn: 'Happy Halloween!', icon: '🎃' },
-    { id: '10kasim', month: 11, day: 10, effect: 'respect', accent: '#64748b', glow: 'rgba(100, 116, 139, 0.13)', tr: '10 Kasım Atatürk’ü Anma', en: 'Nov 10 Remembrance', exactTr: 'Saygı ve Özlemle Anıyoruz', exactEn: 'With Respect and Remembrance', icon: '🖤' },
-    { id: 'teachers', month: 11, day: 24, effect: 'fireflies', accent: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.15)', tr: '24 Kasım Öğretmenler Günü', en: "Teachers' Day Theme", exactTr: 'Öğretmenler Günü Kutlu Olsun!', exactEn: "Happy Teachers' Day!", icon: '📚' },
+    { id: '10kasim', month: 11, day: 10, turkish: true, effect: 'respect', accent: '#64748b', glow: 'rgba(100, 116, 139, 0.13)', tr: '10 Kasım Atatürk’ü Anma', en: 'Nov 10 Remembrance', exactTr: '1881 – 193∞ · Saygı ve Özlemle', exactEn: 'In Memory of M. Kemal Atatürk', quote: 'Benim naçiz vücudum elbet bir gün toprak olacaktır...', icon: '🖤' },
+    { id: 'teachers', month: 11, day: 24, turkish: true, effect: 'fireflies', accent: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.15)', tr: '24 Kasım Öğretmenler Günü', en: "Teachers' Day Theme", exactTr: 'Başöğretmen Atatürk · Öğretmenler Günü', exactEn: "Happy Teachers' Day · Atatürk", quote: 'Yeni nesil sizin eseriniz olacaktır.', icon: '🇹🇷' },
     { id: 'cyber', month: 11, day: 30, effect: 'matrix', accent: '#06b6d4', glow: 'rgba(6, 182, 212, 0.18)', tr: 'Dünya Siber Güvenlik Günü', en: 'Cybersecurity Day Theme', exactTr: 'Dünya Siber Güvenlik Günü!', exactEn: 'Happy Computer Security Day!', icon: '🛡️' }
   ];
 
@@ -2294,7 +2294,44 @@
 
   function renderSpecialDecor(theme) {
     if (!decorEl) return;
-    if (theme.effect === 'snowfall') {
+    if (theme.turkish) {
+      const is10Kasim = theme.id === '10kasim';
+      const flagBg = is10Kasim ? '#1e293b' : '#e11d48';
+      const flags = Array.from({ length: 16 }, (_, i) => {
+        const x1 = i * 75;
+        const xm = x1 + 37.5;
+        const x2 = x1 + 75;
+        const c = i % 2 === 0 ? flagBg : '#ffffff';
+        return `<polygon points="${x1},0 ${x2},0 ${xm},24" fill="${c}" opacity="0.85"/>`;
+      }).join('');
+
+      const turkishFlagSvg = `
+        <svg class="turkish-flag-badge" viewBox="0 0 90 60" aria-hidden="true">
+          <rect width="90" height="60" rx="6" fill="${flagBg}"/>
+          <circle cx="33" cy="30" r="14" fill="#ffffff"/>
+          <circle cx="37" cy="30" r="11" fill="${flagBg}"/>
+          <polygon fill="#ffffff" points="54,30 47.6,32.1 51.6,37.5 47.6,34.4 45.2,40.4 45.2,33.9 38.8,33.9 44,30.1 42,23.9 47.2,27.8 52.4,23.9 50.4,30.1"/>
+        </svg>`;
+
+      const ataturkTributeSvg = `
+        <div class="ataturk-tribute ${is10Kasim ? 'ataturk-tribute--respect' : ''}">
+          ${turkishFlagSvg}
+          <div class="ataturk-tribute__meta">
+            <svg class="ataturk-kalpak-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
+              <path d="M18 22c0-7 6-12 14-12s14 5 14 12v4c-4-2-9-3-14-3s-10 1-14 3v-4zm3 9c3-2 7-3 11-3s8 1 11 3c1 5 0 11-3 15-2 3-5 5-8 5s-6-2-8-5c-3-4-4-10-3-15zm-5 24c4-4 10-6 16-6s12 2 16 6v3H16v-3z"/>
+            </svg>
+            <div class="ataturk-tribute__text">
+              <strong>M. Kemal Atatürk</strong>
+              <span>${theme.quote || '1881 – 193∞'}</span>
+            </div>
+          </div>
+        </div>`;
+
+      decorEl.innerHTML = `
+        ${is10Kasim ? '<div class="special-respect-ribbon"></div>' : `<svg class="special-bunting" viewBox="0 0 1200 32" preserveAspectRatio="none">${flags}</svg>`}
+        ${ataturkTributeSvg}
+      `;
+    } else if (theme.effect === 'snowfall') {
       const bulbs = Array.from({ length: 18 }, (_, i) => {
         const x = (i + 0.5) * (100 / 18);
         const y = 10 + Math.sin((i / 17) * Math.PI) * 14 + (i % 2) * 4;
@@ -2303,15 +2340,6 @@
         return `<g class="fairy-bulb" style="animation-delay:${(i * 0.18).toFixed(2)}s"><line x1="${x}%" y1="0" x2="${x}%" y2="${y}" stroke="rgba(255,255,255,0.25)" stroke-width="1"/><circle cx="${x}%" cy="${y}" r="4.2" fill="${c}"/><circle cx="${x}%" cy="${y}" r="9" fill="${c}" opacity="0.25"/></g>`;
       }).join('');
       decorEl.innerHTML = `<svg class="special-garland" viewBox="0 0 1200 44" preserveAspectRatio="none"><path d="M0,4 Q300,26 600,8 T1200,12" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>${bulbs}</svg>`;
-    } else if (theme.effect === 'fireworks') {
-      const flags = Array.from({ length: 16 }, (_, i) => {
-        const x1 = i * 75;
-        const xm = x1 + 37.5;
-        const x2 = x1 + 75;
-        const c = i % 2 === 0 ? '#e11d48' : '#ffffff';
-        return `<polygon points="${x1},0 ${x2},0 ${xm},24" fill="${c}" opacity="0.82"/>`;
-      }).join('');
-      decorEl.innerHTML = `<svg class="special-bunting" viewBox="0 0 1200 32" preserveAspectRatio="none">${flags}</svg>`;
     } else if (theme.effect === 'matrix') {
       decorEl.innerHTML = `<div class="special-hud-corners"><span></span><span></span><span></span><span></span></div><div class="special-scanline"></div>`;
     } else if (theme.effect === 'embers') {
