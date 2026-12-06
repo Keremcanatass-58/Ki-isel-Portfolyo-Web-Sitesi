@@ -475,7 +475,7 @@
         });
       });
 
-      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
         window.gsap.from('#profilePage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out' });
       }
       return;
@@ -656,7 +656,7 @@
         }
       });
 
-      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
         window.gsap.from('#contactPage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
       }
       return;
@@ -677,7 +677,7 @@
         </div>
       `;
 
-      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
         window.gsap.from('#cvSheet', {
           y: 42,
           scale: 0.94,
@@ -836,7 +836,7 @@
       </article>
     `;
 
-    if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
       window.gsap.from('#projectPage > *', { y: 28, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' });
       window.gsap.to('.project-showcase__desktop', { y: -8, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     }
@@ -1063,7 +1063,7 @@
     const canvas = $('#bgNetworkCanvas');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = false;
     let w = 0;
     let h = 0;
     let dpr = 1;
@@ -1521,7 +1521,7 @@
 
   // --- 11. Fast Hacker-Style Boot Intro + Smooth Reveal ---
   function initCinematicIntro() {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reducedMotion = false;
     const consoleIntro = $('#consoleIntro');
     const consoleOutput = $('#consoleOutput');
     const consoleProgressBar = $('#consoleProgressBar');
@@ -2021,7 +2021,7 @@
   // --- Dedicated Special Day Canvas Animation Engine ---
   const canvas = document.getElementById('specialThemeCanvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = false;
   let animId = null;
   let currentEffect = null;
   let w = 0;
