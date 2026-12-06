@@ -9,16 +9,16 @@ window.PORTFOLIO_DATA = {
       year: '2026',
       accent: '#6366f1',
       tags: ['ASP.NET Core 8', 'SignalR', 'Fabric.js', 'SQL Server', 'AI'],
-      liveUrl: 'https://kartist.com.tr',
+      liveUrl: 'https://kartistt.com.tr',
       repoUrl: 'https://github.com/Keremcanatass-58',
       tr: {
         title: 'Kartist — Yapay Zekâ Destekli Tasarım Stüdyosu',
         summary: 'Kartvizit ve davetiye tasarımı için Fabric.js canvas editörü ve SignalR ile çalışan canlı topluluk akışı; uygulama yayında.',
         problem: 'Kullanıcıların teknik tasarım bilgisi olmadan hızlıca kartvizit ve davetiye oluşturup toplulukla paylaşabileceği etkileşimli bir stüdyo ihtiyacı.',
         solution: 'ASP.NET Core 8 backend üzerinde SignalR ile gerçek zamanlı topluluk akışı, Fabric.js ile katman bazlı canvas editörü ve yapay zekâ destekli tasarım akışı geliştirildi.',
-        voiceNote: 'Kartist şu an kartist.com.tr adresinde canlıda. Canvas editörünü SignalR ile bağlayarak tasarımların anlık olarak topluluk akışına düşmesini sağladım.',
+        voiceNote: 'Kartist şu an kartistt.com.tr adresinde canlıda. Canvas editörünü SignalR ile bağlayarak tasarımların anlık olarak topluluk akışına düşmesini sağladım.',
         metrics: [
-          { value: 'Yayında', label: 'kartist.com.tr' },
+          { value: 'Yayında', label: 'kartistt.com.tr' },
           { value: 'SignalR', label: 'Canlı Topluluk Akışı' },
           { value: 'Fabric.js', label: 'Canvas Editör' }
         ],
@@ -42,9 +42,9 @@ window.PORTFOLIO_DATA = {
         summary: 'Canvas-based business card & invitation editor powered by Fabric.js and a real-time SignalR community feed—currently live in production.',
         problem: 'Enable non-designers to quickly craft custom business cards and invitations and share them seamlessly with a live community.',
         solution: 'Built on ASP.NET Core 8 and SQL Server with a Fabric.js interactive canvas editor, AI-assisted design workflow, and SignalR real-time feed.',
-        voiceNote: 'Kartist is live at kartist.com.tr. Combining Fabric.js canvas manipulation with SignalR allowed community designs to stream in real time.',
+        voiceNote: 'Kartist is live at kartistt.com.tr. Combining Fabric.js canvas manipulation with SignalR allowed community designs to stream in real time.',
         metrics: [
-          { value: 'Live', label: 'kartist.com.tr' },
+          { value: 'Live', label: 'kartistt.com.tr' },
           { value: 'SignalR', label: 'Real-Time Feed' },
           { value: 'Fabric.js', label: 'Canvas Editor' }
         ],
