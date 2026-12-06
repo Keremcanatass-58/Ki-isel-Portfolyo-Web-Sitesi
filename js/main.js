@@ -475,7 +475,7 @@
         });
       });
 
-      if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         window.gsap.from('#profilePage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out' });
       }
       return;
@@ -656,7 +656,7 @@
         }
       });
 
-      if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         window.gsap.from('#contactPage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
       }
       return;
@@ -667,7 +667,7 @@
       inner.innerHTML = `
         <div class="cv-page" id="cvSheet">
           <div class="cv-sheet">
-            <img class="cv-sheet__img" src="assets/cv/cv-page.png?v=3.1" alt="Keremcan Ataş CV" />
+            <img class="cv-sheet__img" src="assets/cv/cv-page.png?v=3.1" alt="Keremcan Ataş CV" decoding="async" />
           </div>
 
           <div class="case-actions cv-actions">
@@ -677,7 +677,7 @@
         </div>
       `;
 
-      if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         window.gsap.from('#cvSheet', {
           y: 42,
           scale: 0.94,
@@ -836,7 +836,7 @@
       </article>
     `;
 
-    if (typeof window.gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       window.gsap.from('#projectPage > *', { y: 28, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' });
       window.gsap.to('.project-showcase__desktop', { y: -8, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     }
@@ -879,7 +879,7 @@
       renderViewContent(nextView);
     };
 
-    if (typeof window.gsap === 'undefined' || !pathEl) {
+    if (typeof window.gsap === 'undefined' || !pathEl || window.innerWidth < 768) {
       commitView();
       return;
     }
@@ -1328,7 +1328,7 @@
     }
 
     function tick(ms = 0) {
-      if (document.hidden || (backgroundPaused && introPhase === 'idle')) {
+      if (document.hidden || state.view !== 'home' || (backgroundPaused && introPhase === 'idle')) {
         requestAnimationFrame(tick);
         return;
       }
@@ -1527,7 +1527,9 @@
     const consoleProgressBar = $('#consoleProgressBar');
     const consoleSkip = $('#consoleSkip');
 
-    if (!consoleIntro || !consoleOutput) {
+    if (!consoleIntro || !consoleOutput || sessionStorage.getItem('portfolio_intro_seen') === '1') {
+      if (consoleIntro) consoleIntro.remove();
+      document.body.classList.remove('console-active');
       showHeroAndDock();
       return;
     }
@@ -1537,15 +1539,16 @@
     const timers = [];
 
     const lines = [
-      { text: '> ssh keremcan@portfolio.dev -p 443', cls: 'cmd', delay: 60 },
-      { text: '[OK] TLS handshake & kernel_init... 12ms', cls: 'ok', delay: 320 },
-      { text: '[OK] Decrypting modules: C# / .NET / UI... 100%', cls: 'ok', delay: 640 },
-      { text: '> ACCESS GRANTED — Welcome.', cls: 'grant', delay: 980 }
+      { text: '> ssh keremcan@portfolio.dev -p 443', cls: 'cmd', delay: 30 },
+      { text: '[OK] TLS handshake & kernel_init... 12ms', cls: 'ok', delay: 180 },
+      { text: '[OK] Decrypting modules: C# / .NET / UI... 100%', cls: 'ok', delay: 360 },
+      { text: '> ACCESS GRANTED — Welcome.', cls: 'grant', delay: 560 }
     ];
 
     function finishIntro() {
       if (finished) return;
       finished = true;
+      sessionStorage.setItem('portfolio_intro_seen', '1');
       timers.forEach((id) => clearTimeout(id));
       document.removeEventListener('keydown', onKeydown);
       if (consoleSkip) consoleSkip.removeEventListener('click', finishIntro);
@@ -1555,7 +1558,7 @@
 
       setTimeout(() => {
         consoleIntro.remove();
-      }, 340);
+      }, 240);
 
       showHeroAndDock();
     }
@@ -1588,7 +1591,7 @@
     timers.push(setTimeout(() => {
       sfx.success();
       finishIntro();
-    }, 1550));
+    }, 880));
 
     function showHeroAndDock() {
       document.body.classList.add('intro-done');
@@ -1928,6 +1931,10 @@
     panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(open));
     if (open) {
+      const iframe = $('.spotify__embed', panel);
+      if (iframe && iframe.dataset.src && !iframe.src) {
+        iframe.src = iframe.dataset.src;
+      }
       window.dispatchEvent(new CustomEvent('widget:open', { detail: { source: 'spotify' } }));
     }
   }
