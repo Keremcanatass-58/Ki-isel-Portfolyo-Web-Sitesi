@@ -1086,6 +1086,8 @@
     };
     const pointer = { x: -9999, y: -9999 };
 
+    let lastBgMs = 0;
+
     let resizeTimer = null;
     function resize(force = false) {
       const nextW = window.innerWidth;
@@ -1094,7 +1096,7 @@
         return;
       }
       dpr = nextW < 720
-        ? Math.min(window.devicePixelRatio || 1, 1.5)
+        ? 1
         : Math.min(window.devicePixelRatio || 1, 2);
       w = nextW;
       h = nextH;
@@ -1106,7 +1108,8 @@
 
       randomSeed = 20261204;
 
-      const count = Math.min(52, Math.max(24, Math.floor((w * h) / 28000)));
+      const isMobile = w < 720;
+      const count = isMobile ? 16 : Math.min(52, Math.max(24, Math.floor((w * h) / 28000)));
       nodes = Array.from({ length: count }, () => ({
         x: random() * w,
         y: random() * h,
@@ -1115,7 +1118,7 @@
         r: 1 + random() * 1.6,
         phase: random() * Math.PI * 2
       }));
-      stars = Array.from({ length: Math.min(90, Math.floor(w / 14)) }, () => ({
+      stars = Array.from({ length: isMobile ? 22 : Math.min(90, Math.floor(w / 14)) }, () => ({
         x: random() * w,
         y: random() * h,
         r: 0.3 + random() * 0.9,
@@ -1186,7 +1189,9 @@
       const amber = '255,188,92';
 
       ctx.save();
-      ctx.globalCompositeOperation = isDark ? 'screen' : 'multiply';
+      if (!isMobile) {
+        ctx.globalCompositeOperation = isDark ? 'screen' : 'multiply';
+      }
       ctx.strokeStyle = `rgba(${blue},${isDark ? 0.06 : 0.09})`;
       ctx.lineWidth = 0.6;
       ctx.beginPath();
@@ -1323,27 +1328,35 @@
     }
 
     function tick(ms = 0) {
-      if (backgroundPaused && introPhase === 'idle') {
+      if (document.hidden || (backgroundPaused && introPhase === 'idle')) {
         requestAnimationFrame(tick);
         return;
       }
 
+      const isMobile = w < 720;
+      if (!reducedMotion && isMobile && ms - lastBgMs < 32) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      lastBgMs = ms;
+
       ctx.clearRect(0, 0, w, h);
       const isDark = state.theme === 'dark';
 
-      if (isDark) {
-        drawOrb(w * (0.18 + Math.sin(ms * 0.00012) * 0.025), h * 0.28, Math.min(w, h) * 0.42,
-          ['rgba(70,95,180,0.12)', 'rgba(35,55,120,0.035)'], ms, 0.0007);
-        drawOrb(w * (0.82 + Math.cos(ms * 0.0001) * 0.02), h * 0.72, Math.min(w, h) * 0.38,
-          ['rgba(120,78,175,0.09)', 'rgba(65,40,110,0.025)'], ms, 0.0008);
-      } else {
-        drawOrb(w * (0.16 + Math.sin(ms * 0.00012) * 0.025), h * 0.25, Math.min(w, h) * 0.42,
-          ['rgba(79,141,255,0.11)', 'rgba(79,141,255,0.025)'], ms, 0.0007);
-        drawOrb(w * (0.84 + Math.cos(ms * 0.0001) * 0.02), h * 0.68, Math.min(w, h) * 0.36,
-          ['rgba(180,120,220,0.09)', 'rgba(240,160,180,0.025)'], ms, 0.0008);
+      if (!isMobile) {
+        if (isDark) {
+          drawOrb(w * (0.18 + Math.sin(ms * 0.00012) * 0.025), h * 0.28, Math.min(w, h) * 0.42,
+            ['rgba(70,95,180,0.12)', 'rgba(35,55,120,0.035)'], ms, 0.0007);
+          drawOrb(w * (0.82 + Math.cos(ms * 0.0001) * 0.02), h * 0.72, Math.min(w, h) * 0.38,
+            ['rgba(120,78,175,0.09)', 'rgba(65,40,110,0.025)'], ms, 0.0008);
+        } else {
+          drawOrb(w * (0.16 + Math.sin(ms * 0.00012) * 0.025), h * 0.25, Math.min(w, h) * 0.42,
+            ['rgba(79,141,255,0.11)', 'rgba(79,141,255,0.025)'], ms, 0.0007);
+          drawOrb(w * (0.84 + Math.cos(ms * 0.0001) * 0.02), h * 0.68, Math.min(w, h) * 0.36,
+            ['rgba(180,120,220,0.09)', 'rgba(240,160,180,0.025)'], ms, 0.0008);
+        }
+        drawFlow(ms, isDark);
       }
-
-      drawFlow(ms, isDark);
 
       if (introPhase !== 'idle') {
         drawConvergeLines(ms);
@@ -1429,8 +1442,10 @@
         ctx.beginPath();
         ctx.arc(px, py, 2, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(${accentRgb},0.9)`;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = `rgba(${accentRgb},0.7)`;
+        if (!isMobile) {
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = `rgba(${accentRgb},0.7)`;
+        }
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -2017,7 +2032,7 @@
     if (!force && w > 0 && Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 48) {
       return;
     }
-    const dpr = nextW < 720 ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = nextW < 720 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
     w = nextW;
     h = nextH;
     canvas.width = Math.floor(w * dpr);
