@@ -2322,21 +2322,11 @@
         return `<polygon points="${x1},0 ${x2},0 ${xm},24" fill="${c}" opacity="0.85"/>`;
       }).join('');
 
-      const turkishFlagSvg = `
-        <svg class="turkish-flag-badge" viewBox="0 0 90 60" aria-hidden="true">
-          <rect width="90" height="60" rx="6" fill="${flagBg}"/>
-          <circle cx="33" cy="30" r="14" fill="#ffffff"/>
-          <circle cx="37" cy="30" r="11" fill="${flagBg}"/>
-          <polygon fill="#ffffff" points="54,30 47.6,32.1 51.6,37.5 47.6,34.4 45.2,40.4 45.2,33.9 38.8,33.9 44,30.1 42,23.9 47.2,27.8 52.4,23.9 50.4,30.1"/>
-        </svg>`;
-
-      const ataturkTributeSvg = `
+      const ataturkTributeHtml = `
         <div class="ataturk-tribute ${is10Kasim ? 'ataturk-tribute--respect' : ''}">
-          ${turkishFlagSvg}
+          <img class="turkish-flag-img" src="assets/special/turkish-flag.png" alt="Türk Bayrağı" />
           <div class="ataturk-tribute__meta">
-            <svg class="ataturk-kalpak-icon" viewBox="0 0 64 64" fill="currentColor" aria-hidden="true">
-              <path d="M18 22c0-7 6-12 14-12s14 5 14 12v4c-4-2-9-3-14-3s-10 1-14 3v-4zm3 9c3-2 7-3 11-3s8 1 11 3c1 5 0 11-3 15-2 3-5 5-8 5s-6-2-8-5c-3-4-4-10-3-15zm-5 24c4-4 10-6 16-6s12 2 16 6v3H16v-3z"/>
-            </svg>
+            <img class="ataturk-portrait-img" src="assets/special/ataturk.jpg" alt="Mustafa Kemal Atatürk" />
             <div class="ataturk-tribute__text">
               <strong>M. Kemal Atatürk</strong>
               <span>${theme.quote || '1881 – 193∞'}</span>
@@ -2346,7 +2336,7 @@
 
       decorEl.innerHTML = `
         ${is10Kasim ? '<div class="special-respect-ribbon"></div>' : `<svg class="special-bunting" viewBox="0 0 1200 32" preserveAspectRatio="none">${flags}</svg>`}
-        ${ataturkTributeSvg}
+        ${ataturkTributeHtml}
       `;
     } else if (theme.effect === 'snowfall') {
       const bulbs = Array.from({ length: 18 }, (_, i) => {

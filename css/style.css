@@ -4246,3 +4246,45 @@ body[data-special-theme="halloween"] .dock {
     height: 28px;
   }
 }
+
+/* Real image styling for Turkish Flag & Ataturk Portrait */
+.turkish-flag-img {
+  width: 52px;
+  height: 35px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex: 0 0 auto;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.ataturk-portrait-img {
+  width: 40px;
+  height: 48px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+  flex: 0 0 auto;
+  border: 1px solid color-mix(in srgb, var(--stack-accent) 45%, var(--border));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.ataturk-tribute--respect .turkish-flag-img {
+  filter: grayscale(0.65) brightness(0.85);
+}
+
+.ataturk-tribute--respect .ataturk-portrait-img {
+  filter: grayscale(1) contrast(1.08);
+}
+
+@media (max-width: 768px) {
+  .turkish-flag-img {
+    width: 36px;
+    height: 24px;
+  }
+
+  .ataturk-portrait-img {
+    width: 28px;
+    height: 34px;
+    border-radius: 6px;
+  }
+}
