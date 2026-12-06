@@ -1,6 +1,7 @@
 /* =========================================================
    YEVTAM.COM-INSPIRED SPATIAL PORTFOLIO LOGIC
    ========================================================= */
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 (() => {
   'use strict';
 
