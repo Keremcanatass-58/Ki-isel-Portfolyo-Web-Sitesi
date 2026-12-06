@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://keremcanatass-58.github.io/Ki-isel-Portfolyo-Web-Sitesi/sitemap.xml
+Sitemap: https://keremcan-portfolyo.vercel.app/sitemap.xml
