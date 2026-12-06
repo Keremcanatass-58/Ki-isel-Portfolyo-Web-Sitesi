@@ -2004,15 +2004,22 @@
   let currentEffect = null;
   let w = 0;
   let h = 0;
+  let lastFrameMs = 0;
+  let resizeTimer = null;
   let items = [];
   let fireworks = [];
   let sparks = [];
 
-  function resizeSpecialCanvas() {
+  function resizeSpecialCanvas(force = false) {
     if (!canvas || !ctx) return;
-    const dpr = window.innerWidth < 720 ? Math.min(window.devicePixelRatio || 1, 1.5) : Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
+    const nextW = window.innerWidth;
+    const nextH = window.innerHeight;
+    if (!force && w > 0 && Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 48) {
+      return;
+    }
+    const dpr = nextW < 720 ? Math.min(window.devicePixelRatio || 1, 1.25) : Math.min(window.devicePixelRatio || 1, 2);
+    w = nextW;
+    h = nextH;
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     canvas.style.width = `${w}px`;
@@ -2020,22 +2027,23 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function seedEffect(effect) {
+  function seedEffect(effect, forceResize = true) {
     if (!canvas || !ctx) return;
-    resizeSpecialCanvas();
+    resizeSpecialCanvas(forceResize);
     const isMobile = w < 720;
     items = [];
     fireworks = [];
     sparks = [];
 
     if (effect === 'snowfall') {
-      const count = isMobile ? 38 : 68;
+      const count = isMobile ? 26 : 64;
       for (let i = 0; i < count; i++) {
+        const isCrystal = i % (isMobile ? 4 : 3) === 0;
         items.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: i % 3 === 0 ? (4 + Math.random() * 4.5) : (1.5 + Math.random() * 2.5),
-          crystal: i % 3 === 0,
+          r: isCrystal ? (4 + Math.random() * 4) : (1.5 + Math.random() * 2.5),
+          crystal: isCrystal,
           vy: 0.45 + Math.random() * 1.15,
           vx: (Math.random() - 0.5) * 0.4,
           rot: Math.random() * Math.PI * 2,
@@ -2046,19 +2054,19 @@
         });
       }
     } else if (effect === 'matrix') {
-      const cols = Math.floor(w / (isMobile ? 28 : 22));
+      const cols = Math.floor(w / (isMobile ? 32 : 22));
       const chars = '01ABCDEF<>/#$';
       for (let i = 0; i < cols; i++) {
         items.push({
-          x: i * (isMobile ? 28 : 22) + 8,
+          x: i * (isMobile ? 32 : 22) + 8,
           y: Math.random() * h,
           vy: 1.5 + Math.random() * 2.2,
-          trail: Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]),
+          trail: Array.from({ length: isMobile ? 5 : 6 }, () => chars[Math.floor(Math.random() * chars.length)]),
           alpha: 0.16 + Math.random() * 0.24
         });
       }
     } else if (effect === 'petals' || effect === 'respect') {
-      const count = isMobile ? 24 : 42;
+      const count = isMobile ? 18 : 42;
       for (let i = 0; i < count; i++) {
         items.push({
           x: Math.random() * w,
@@ -2072,7 +2080,7 @@
         });
       }
     } else if (effect === 'fireflies' || effect === 'embers') {
-      const count = isMobile ? 28 : 48;
+      const count = isMobile ? 20 : 48;
       for (let i = 0; i < count; i++) {
         items.push({
           x: Math.random() * w,
@@ -2141,6 +2149,20 @@
 
   function renderSpecialFrame(ms) {
     if (!ctx || !currentEffect) return;
+    if (document.hidden || document.body.getAttribute('data-view') !== 'home') {
+      if (!reducedMotion) {
+        animId = requestAnimationFrame(renderSpecialFrame);
+      }
+      return;
+    }
+
+    const isMobile = w < 720;
+    if (!reducedMotion && isMobile && ms - lastFrameMs < 32) {
+      animId = requestAnimationFrame(renderSpecialFrame);
+      return;
+    }
+    lastFrameMs = ms;
+
     ctx.clearRect(0, 0, w, h);
     const isDark = document.body.getAttribute('data-theme') === 'dark';
 
@@ -2271,12 +2293,13 @@
           ctx.restore();
         } else {
           const glow = p.alpha * (0.55 + 0.45 * Math.sin(ms * 0.003 + p.phase));
-          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
-          grad.addColorStop(0, `rgba(${color}, ${glow})`);
-          grad.addColorStop(1, `rgba(${color}, 0)`);
-          ctx.fillStyle = grad;
+          ctx.fillStyle = `rgba(${color}, ${(glow * 0.25).toFixed(3)})`;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+          ctx.arc(p.x, p.y, p.r * 2.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(${color}, ${glow.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 0.95, 0, Math.PI * 2);
           ctx.fill();
         }
       });
@@ -2290,9 +2313,10 @@
   function startEffect(effect) {
     if (animId) cancelAnimationFrame(animId);
     animId = null;
+    lastFrameMs = 0;
     currentEffect = effect;
     if (!canvas || !ctx || !effect) return;
-    seedEffect(effect);
+    seedEffect(effect, true);
     if (reducedMotion) {
       renderSpecialFrame(0);
     } else {
@@ -2301,7 +2325,16 @@
   }
 
   window.addEventListener('resize', () => {
-    if (currentEffect) seedEffect(currentEffect);
+    if (!currentEffect) return;
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const prevW = w;
+      const prevH = h;
+      resizeSpecialCanvas(false);
+      if (w !== prevW || h !== prevH) {
+        seedEffect(currentEffect, false);
+      }
+    }, 150);
   });
 
   let badgeEl = null;

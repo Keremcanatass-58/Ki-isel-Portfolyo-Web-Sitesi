@@ -3979,8 +3979,9 @@ body[data-special-effect="matrix"] .site-switcher {
   overflow: hidden;
 }
 
-body:not([data-view="home"]) .special-decor {
-  opacity: 0.35;
+body:not([data-view="home"]) .special-decor,
+body:not([data-view="home"]) .special-theme-canvas {
+  display: none;
 }
 
 .special-garland,
@@ -3994,11 +3995,12 @@ body:not([data-view="home"]) .special-decor {
 
 .fairy-bulb {
   animation: fairyTwinkle 2.2s ease-in-out infinite alternate;
+  will-change: opacity;
 }
 
 @keyframes fairyTwinkle {
-  0% { opacity: 0.45; filter: brightness(0.85); }
-  100% { opacity: 1; filter: brightness(1.35); }
+  0% { opacity: 0.42; }
+  100% { opacity: 1; }
 }
 
 .special-bunting {
@@ -4041,17 +4043,19 @@ body[data-special-theme="newyear"] .dock::before {
 
 .special-scanline {
   position: fixed;
+  top: 0;
   left: 0;
   right: 0;
   height: 2px;
   background: linear-gradient(90deg, transparent, var(--stack-accent), transparent);
   opacity: 0.3;
+  will-change: transform;
   animation: hudScan 5s linear infinite;
 }
 
 @keyframes hudScan {
-  0% { top: -4px; }
-  100% { top: 100vh; }
+  0% { transform: translateY(-4px); }
+  100% { transform: translateY(100vh); }
 }
 
 /* 10 Kasım Remembrance Ribbon */
@@ -4130,10 +4134,12 @@ body[data-special-theme="newyear"] .dock::before {
 @media (max-width: 768px) {
   .ataturk-tribute {
     left: 12px;
-    bottom: 74px;
+    bottom: 76px;
     padding: 7px 10px;
     gap: 8px;
-    max-width: calc(100vw - 120px);
+    max-width: calc(100vw - 135px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .turkish-flag-badge {
@@ -4210,13 +4216,14 @@ body[data-special-theme="newyear"] .dock::before {
 .halloween-pumpkin {
   width: 40px;
   height: 40px;
-  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.6));
+  filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.55));
+  will-change: transform, opacity;
   animation: pumpkinPulse 2.2s ease-in-out infinite alternate;
 }
 
 @keyframes pumpkinPulse {
-  0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.45)); }
-  100% { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.8)); }
+  0% { transform: scale(1); opacity: 0.88; }
+  100% { transform: scale(1.06); opacity: 1; }
 }
 
 body[data-special-theme="halloween"] .dock {
@@ -4226,14 +4233,16 @@ body[data-special-theme="halloween"] .dock {
 
 @media (max-width: 768px) {
   .halloween-web {
-    width: 92px;
-    height: 92px;
+    width: 84px;
+    height: 84px;
   }
 
   .halloween-scene {
     left: 12px;
-    bottom: 74px;
+    bottom: 76px;
     padding: 6px 10px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
 
   .halloween-scarecrow {
