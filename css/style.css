@@ -4154,3 +4154,95 @@ body[data-special-theme="newyear"] .dock::before {
     font-size: 0.62rem;
   }
 }
+
+/* =========================================================
+   SPOOKY HALLOWEEN THEME (WEBS, SCARECROW & PUMPKIN)
+   ========================================================= */
+.special-halloween-glow {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 12% 88%, rgba(249, 115, 22, 0.16), transparent 40%),
+    radial-gradient(circle at 88% 15%, rgba(147, 51, 234, 0.16), transparent 42%);
+  pointer-events: none;
+}
+
+.halloween-web {
+  position: fixed;
+  top: 0;
+  width: 140px;
+  height: 140px;
+  opacity: 0.85;
+}
+.halloween-web--left { left: 0; }
+.halloween-web--right { right: 0; }
+
+.halloween-spider {
+  animation: spiderDrop 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes spiderDrop {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(8px); }
+}
+
+.halloween-scene {
+  position: fixed;
+  left: 24px;
+  bottom: 22px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(249, 115, 22, 0.38);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 34px rgba(249, 115, 22, 0.18);
+}
+
+.halloween-scarecrow {
+  width: 44px;
+  height: 44px;
+}
+
+.halloween-pumpkin {
+  width: 40px;
+  height: 40px;
+  filter: drop-shadow(0 0 10px rgba(249, 115, 22, 0.6));
+  animation: pumpkinPulse 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes pumpkinPulse {
+  0% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(249, 115, 22, 0.45)); }
+  100% { transform: scale(1.06); filter: drop-shadow(0 0 14px rgba(254, 240, 138, 0.8)); }
+}
+
+body[data-special-theme="halloween"] .dock {
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 14px 36px rgba(147, 51, 234, 0.2), inset 0 1px 0 rgba(249, 115, 22, 0.25);
+}
+
+@media (max-width: 768px) {
+  .halloween-web {
+    width: 92px;
+    height: 92px;
+  }
+
+  .halloween-scene {
+    left: 12px;
+    bottom: 74px;
+    padding: 6px 10px;
+  }
+
+  .halloween-scarecrow {
+    width: 32px;
+    height: 32px;
+  }
+
+  .halloween-pumpkin {
+    width: 28px;
+    height: 28px;
+  }
+}

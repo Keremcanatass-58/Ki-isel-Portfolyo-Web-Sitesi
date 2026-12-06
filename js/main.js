@@ -2078,7 +2078,9 @@
           x: Math.random() * w,
           y: Math.random() * h,
           r: 2 + Math.random() * 3.2,
-          vx: (Math.random() - 0.5) * 0.5,
+          isBat: effect === 'embers' && i % 5 === 0,
+          wing: Math.random() * Math.PI * 2,
+          vx: (Math.random() - 0.5) * (effect === 'embers' && i % 5 === 0 ? 1.4 : 0.5),
           vy: effect === 'embers' ? -(0.6 + Math.random() * 1.3) : (Math.random() - 0.5) * 0.5,
           phase: Math.random() * Math.PI * 2,
           alpha: 0.35 + Math.random() * 0.55
@@ -2250,18 +2252,33 @@
       items.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-        if (p.y > h + 10) p.y = -10;
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-        const glow = p.alpha * (0.55 + 0.45 * Math.sin(ms * 0.003 + p.phase));
-        const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
-        grad.addColorStop(0, `rgba(${color}, ${glow})`);
-        grad.addColorStop(1, `rgba(${color}, 0)`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
-        ctx.fill();
+        if (p.y < -16) { p.y = h + 16; p.x = Math.random() * w; }
+        if (p.y > h + 16) p.y = -16;
+        if (p.x < -16) p.x = w + 16;
+        if (p.x > w + 16) p.x = -16;
+
+        if (p.isBat) {
+          const flap = Math.sin(ms * 0.012 + p.wing) * 4;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.strokeStyle = isDark ? 'rgba(249, 115, 22, 0.75)' : 'rgba(88, 28, 135, 0.72)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(-9, flap);
+          ctx.quadraticCurveTo(-4, -5, 0, 0);
+          ctx.quadraticCurveTo(4, -5, 9, flap);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          const glow = p.alpha * (0.55 + 0.45 * Math.sin(ms * 0.003 + p.phase));
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 2.5);
+          grad.addColorStop(0, `rgba(${color}, ${glow})`);
+          grad.addColorStop(1, `rgba(${color}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
       });
     }
 
@@ -2343,7 +2360,32 @@
     } else if (theme.effect === 'matrix') {
       decorEl.innerHTML = `<div class="special-hud-corners"><span></span><span></span><span></span><span></span></div><div class="special-scanline"></div>`;
     } else if (theme.effect === 'embers') {
-      decorEl.innerHTML = `<div class="special-halloween-glow"></div>`;
+      decorEl.innerHTML = `
+        <div class="special-halloween-glow"></div>
+        <svg class="halloween-web halloween-web--left" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <path d="M0 0L130 35M0 0L95 95M0 0L35 130M28 0Q24 24 0 28M62 0Q54 54 0 62M98 0Q86 86 0 98" stroke="rgba(249,115,22,0.35)" stroke-width="1.2"/>
+          <line x1="72" y1="20" x2="72" y2="74" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+          <circle class="halloween-spider" cx="72" cy="78" r="5" fill="#f97316"/>
+        </svg>
+        <svg class="halloween-web halloween-web--right" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+          <path d="M140 0L10 35M140 0L45 95M140 0L105 130M112 0Q116 24 140 28M78 0Q86 54 140 62M42 0Q54 86 140 98" stroke="rgba(168,85,247,0.38)" stroke-width="1.2"/>
+        </svg>
+        <div class="halloween-scene">
+          <svg class="halloween-scarecrow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 10v44M14 26h36" stroke="#a855f7" stroke-width="3" stroke-linecap="round"/>
+            <path d="M22 14l10-8 10 8H22z" fill="#7c3aed"/>
+            <circle cx="32" cy="19" r="5" fill="#f97316"/>
+            <path d="M20 26l-6 10M44 26l6 10M24 34h16l4 16H20l4-16z" stroke="#c084fc" stroke-width="2" fill="rgba(124,58,237,0.25)"/>
+          </svg>
+          <svg class="halloween-pumpkin" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M30 12c0-4 4-6 6-6" stroke="#22c55e" stroke-width="3" stroke-linecap="round"/>
+            <ellipse cx="32" cy="36" rx="22" ry="16" fill="#ea580c"/>
+            <ellipse cx="32" cy="36" rx="13" ry="16" fill="#f97316"/>
+            <polygon points="21,31 27,31 24,26" fill="#fef08a"/>
+            <polygon points="37,31 43,31 40,26" fill="#fef08a"/>
+            <path d="M21 41l4 3 4-3 3 3 3-3 4 3 4-3" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>`;
     } else if (theme.effect === 'respect') {
       decorEl.innerHTML = `<div class="special-respect-ribbon" title="10 Kasım"></div>`;
     } else {
