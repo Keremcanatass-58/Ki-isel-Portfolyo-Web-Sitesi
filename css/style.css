@@ -4596,7 +4596,7 @@ body[data-special-theme="halloween"] .dock {
   }
 
   .special-day-pill {
-    top: 86px;
+    top: 100px;
     left: 50%;
     right: auto;
     transform: translateX(-50%);
@@ -4606,6 +4606,6 @@ body[data-special-theme="halloween"] .dock {
   }
 
   .hero {
-    padding-top: clamp(128px, 17vh, 152px);
+    padding-top: clamp(142px, 19vh, 166px);
   }
 }
