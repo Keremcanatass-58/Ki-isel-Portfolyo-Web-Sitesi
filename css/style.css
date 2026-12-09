@@ -4529,3 +4529,29 @@ body[data-special-theme="halloween"] .dock {
     font-size: 1rem;
   }
 }
+
+/* =========================================================
+   GLOBAL GPU COMPOSITOR OPTIMIZATION (DESKTOP + MOBILE)
+   ========================================================= */
+.location-card,
+.special-day-pill,
+.ataturk-tribute,
+.halloween-scene,
+.spotify__toggle,
+.chatbot__toggle,
+.project-screen {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.dock,
+.site-switcher {
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+}
+
+.project-showcase__glow {
+  filter: none;
+  background: radial-gradient(circle, var(--stack-accent) 0%, transparent 70%);
+}

@@ -838,8 +838,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     `;
 
     if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
-      window.gsap.from('#projectPage > *', { y: 28, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' });
-      window.gsap.to('.project-showcase__desktop', { y: -8, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      window.gsap.from('#projectPage > *', { y: 20, opacity: 0, duration: 0.38, stagger: 0.05, ease: 'power3.out' });
     }
 
     $$('[data-pager-target]', inner).forEach((pager) => {
@@ -1096,9 +1095,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       if (!force && w > 0 && Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 48) {
         return;
       }
-      dpr = nextW < 720
-        ? 1
-        : Math.min(window.devicePixelRatio || 1, 2);
+      dpr = 1;
       w = nextW;
       h = nextH;
       canvas.width = Math.floor(w * dpr);
@@ -1110,7 +1107,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       randomSeed = 20261204;
 
       const isMobile = w < 720;
-      const count = isMobile ? 16 : Math.min(52, Math.max(24, Math.floor((w * h) / 28000)));
+      const count = isMobile ? 16 : 28;
       nodes = Array.from({ length: count }, () => ({
         x: random() * w,
         y: random() * h,
@@ -1119,7 +1116,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
         r: 1 + random() * 1.6,
         phase: random() * Math.PI * 2
       }));
-      stars = Array.from({ length: isMobile ? 22 : Math.min(90, Math.floor(w / 14)) }, () => ({
+      stars = Array.from({ length: isMobile ? 20 : 42 }, () => ({
         x: random() * w,
         y: random() * h,
         r: 0.3 + random() * 0.9,
@@ -1157,22 +1154,21 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 
     function drawFlow(time, isDark) {
       ctx.save();
-      ctx.globalCompositeOperation = isDark ? 'screen' : 'multiply';
       ctx.lineWidth = isDark ? 0.7 : 0.55;
 
-      for (let band = 0; band < 5; band++) {
+      for (let band = 0; band < 3; band++) {
         ctx.beginPath();
-        const baseY = h * (0.34 + band * 0.065);
-        for (let x = -40; x <= w + 40; x += 18) {
+        const baseY = h * (0.36 + band * 0.08);
+        for (let x = -40; x <= w + 40; x += 48) {
           const y = baseY
-            + Math.sin(x * 0.006 + time * (0.00018 + band * 0.000018) + band) * (28 + band * 4)
-            + Math.cos(x * 0.012 - time * 0.00012 + band * 1.7) * 12;
+            + Math.sin(x * 0.006 + time * (0.00018 + band * 0.000018) + band) * (26 + band * 4)
+            + Math.cos(x * 0.012 - time * 0.00012 + band * 1.7) * 10;
           if (x === -40) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         const hue = isDark
-          ? `rgba(112, 165, 255, ${0.035 - band * 0.004})`
-          : `rgba(79, 141, 255, ${0.055 - band * 0.006})`;
+          ? `rgba(112, 165, 255, ${0.04 - band * 0.006})`
+          : `rgba(79, 141, 255, ${0.06 - band * 0.008})`;
         ctx.strokeStyle = hue;
         ctx.stroke();
       }
@@ -1190,9 +1186,6 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       const amber = '255,188,92';
 
       ctx.save();
-      if (!isMobile) {
-        ctx.globalCompositeOperation = isDark ? 'screen' : 'multiply';
-      }
       ctx.strokeStyle = `rgba(${blue},${isDark ? 0.06 : 0.09})`;
       ctx.lineWidth = 0.6;
       ctx.beginPath();
@@ -1241,14 +1234,10 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
         const inv = 1 - progress;
         const px = inv * inv * from.x + 2 * inv * progress * controlX + progress * progress * to.x;
         const py = inv * inv * from.y + 2 * inv * progress * controlY + progress * progress * to.y;
-        ctx.beginPath(); ctx.arc(px, py, 2.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${color},0.95)`;
-        if (!isMobile) {
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = `rgba(${color},0.75)`;
-        }
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.beginPath(); ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${color},0.22)`; ctx.fill();
+        ctx.beginPath(); ctx.arc(px, py, 2.0, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${color},0.95)`; ctx.fill();
       });
 
       threatNodes.forEach((node, index) => {
@@ -1329,13 +1318,15 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     }
 
     function tick(ms = 0) {
-      if (document.hidden || state.view !== 'home' || (backgroundPaused && introPhase === 'idle')) {
+      const termOverlay = document.getElementById('terminalOverlay');
+      if (document.hidden || state.view !== 'home' || (termOverlay && !termOverlay.hidden) || (backgroundPaused && introPhase === 'idle')) {
         requestAnimationFrame(tick);
         return;
       }
 
       const isMobile = w < 720;
-      if (!reducedMotion && isMobile && ms - lastBgMs < 32) {
+      const minInterval = isMobile ? 32 : 24;
+      if (ms - lastBgMs < minInterval) {
         requestAnimationFrame(tick);
         return;
       }
@@ -1441,14 +1432,13 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
         const px = packet.a.x + (packet.b.x - packet.a.x) * packet.t;
         const py = packet.a.y + (packet.b.y - packet.a.y) * packet.t;
         ctx.beginPath();
-        ctx.arc(px, py, 2, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${accentRgb},0.9)`;
-        if (!isMobile) {
-          ctx.shadowBlur = 12;
-          ctx.shadowColor = `rgba(${accentRgb},0.7)`;
-        }
+        ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${accentRgb},0.24)`;
         ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(px, py, 2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${accentRgb},0.92)`;
+        ctx.fill();
       }
 
       drawBurstParticles(ms);
@@ -2040,7 +2030,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     if (!force && w > 0 && Math.abs(nextW - w) < 2 && Math.abs(nextH - h) < 48) {
       return;
     }
-    const dpr = nextW < 720 ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1;
     w = nextW;
     h = nextH;
     canvas.width = Math.floor(w * dpr);
@@ -2059,9 +2049,9 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     sparks = [];
 
     if (effect === 'snowfall') {
-      const count = isMobile ? 26 : 64;
+      const count = isMobile ? 24 : 38;
       for (let i = 0; i < count; i++) {
-        const isCrystal = i % (isMobile ? 4 : 3) === 0;
+        const isCrystal = i % (isMobile ? 5 : 5) === 0;
         items.push({
           x: Math.random() * w,
           y: Math.random() * h,
@@ -2172,7 +2162,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 
   function renderSpecialFrame(ms) {
     if (!ctx || !currentEffect) return;
-    if (document.hidden || document.body.getAttribute('data-view') !== 'home') {
+    const termOverlay = document.getElementById('terminalOverlay');
+    if (document.hidden || document.body.getAttribute('data-view') !== 'home' || (termOverlay && !termOverlay.hidden)) {
       if (!reducedMotion) {
         animId = requestAnimationFrame(renderSpecialFrame);
       }
@@ -2180,7 +2171,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
     }
 
     const isMobile = w < 720;
-    if (!reducedMotion && isMobile && ms - lastFrameMs < 32) {
+    const minInterval = isMobile ? 32 : 26;
+    if (!reducedMotion && ms - lastFrameMs < minInterval) {
       animId = requestAnimationFrame(renderSpecialFrame);
       return;
     }
