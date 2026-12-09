@@ -4555,3 +4555,57 @@ body[data-special-theme="halloween"] .dock {
   filter: none;
   background: radial-gradient(circle, var(--stack-accent) 0%, transparent 70%);
 }
+
+/* =========================================================
+   MOBILE TOP-BAR & SPECIAL-DAY PILL CLEANUP (NO OVERLAP)
+   ========================================================= */
+@media (max-width: 768px) {
+  .location-country,
+  .location-date,
+  .weather-condition {
+    display: none !important;
+  }
+
+  .location-card {
+    padding: 7px 10px;
+    border-radius: 13px;
+  }
+
+  .page-header {
+    top: 12px;
+    right: 12px;
+  }
+
+  .site-switcher {
+    padding: 4px 6px;
+    gap: 2px;
+  }
+
+  .site-switcher__button {
+    padding: 4px 6px;
+    min-height: 28px;
+  }
+
+  .site-switcher__icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .site-switcher__label {
+    font-size: 0.72rem;
+  }
+
+  .special-day-pill {
+    top: 86px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    max-width: calc(100vw - 24px);
+    padding: 5px 11px;
+    font-size: 0.72rem;
+  }
+
+  .hero {
+    padding-top: clamp(128px, 17vh, 152px);
+  }
+}
