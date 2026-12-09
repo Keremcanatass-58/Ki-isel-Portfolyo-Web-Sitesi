@@ -476,9 +476,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
         });
       });
 
-      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
-        window.gsap.from('#profilePage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.07, ease: 'power3.out' });
-      }
+      // Smooth GPU-composited .project-screen transition handles entry cleanly.
       return;
     }
 
@@ -657,9 +655,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
         }
       });
 
-      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
-        window.gsap.from('#contactPage > *', { y: 24, opacity: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' });
-      }
+      // Smooth GPU-composited .project-screen transition handles entry cleanly.
       return;
     }
 
@@ -678,7 +674,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
         </div>
       `;
 
-      if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
+      // Smooth GPU-composited .project-screen transition handles entry cleanly.
+      if (false) {
         window.gsap.from('#cvSheet', {
           y: 42,
           scale: 0.94,
@@ -837,9 +834,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       </article>
     `;
 
-    if (typeof window.gsap !== 'undefined' && window.innerWidth >= 768) {
-      window.gsap.from('#projectPage > *', { y: 20, opacity: 0, duration: 0.38, stagger: 0.05, ease: 'power3.out' });
-    }
+    // Smooth GPU-composited .project-screen transition handles entry cleanly.
 
     $$('[data-pager-target]', inner).forEach((pager) => {
       pager.addEventListener('click', () => {
@@ -879,10 +874,8 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       renderViewContent(nextView);
     };
 
-    if (typeof window.gsap === 'undefined' || !pathEl || window.innerWidth < 768) {
-      commitView();
-      return;
-    }
+    commitView();
+    return;
 
     if (activeTransitionTL) {
       activeTransitionTL.kill();

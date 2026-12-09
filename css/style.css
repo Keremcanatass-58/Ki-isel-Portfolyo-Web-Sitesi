@@ -4609,3 +4609,16 @@ body[data-special-theme="halloween"] .dock {
     padding-top: clamp(142px, 19vh, 166px);
   }
 }
+
+/* =========================================================
+   GLOBAL 60FPS GPU PAGE TRANSITION (DESKTOP + MOBILE)
+   ========================================================= */
+.project-screen {
+  transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0);
+  will-change: opacity, transform;
+}
+
+body:not([data-view="home"]) .project-screen {
+  transform: translate3d(0, 0, 0);
+}
