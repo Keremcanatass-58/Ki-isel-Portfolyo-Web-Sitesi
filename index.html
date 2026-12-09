@@ -60,7 +60,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/style.css?v=4.3" />
+  <link rel="stylesheet" href="css/style.css?v=4.4" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 </head>
 <body data-view="home" data-theme="light" data-cursor="dot">
@@ -192,6 +192,10 @@
 
         <button class="site-switcher__button site-switcher__lang" type="button" data-lang-toggle aria-label="Switch language">
           <span class="site-switcher__label" id="langLabel">TR</span>
+        </button>
+
+        <button class="site-switcher__button site-switcher__terminal" type="button" id="terminalToggle" title="Terminal (Ctrl+K)" aria-label="İnteraktif Terminal" aria-expanded="false">
+          <span class="site-switcher__label">&gt;_</span>
         </button>
 
         <button class="site-switcher__button site-switcher__about" type="button" data-view-toggle="profile">
@@ -419,9 +423,38 @@
     </div>
   </div>
 
-  <script src="js/i18n.js?v=4.3"></script>
-  <script src="js/data.js?v=4.3"></script>
-  <script src="js/main.js?v=4.3"></script>
+  <!-- Interactive Hacker & Network Terminal Modal (Ctrl+K) -->
+  <div class="term-overlay" id="terminalOverlay" hidden aria-hidden="true">
+    <div class="term-window" role="dialog" aria-modal="true" aria-labelledby="termTitle">
+      <div class="term-header">
+        <div class="console-controls" aria-hidden="true">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+        </div>
+        <span class="term-title" id="termTitle">keremcan@sec-lab:~ (Ctrl+K)</span>
+        <button class="term-close" id="terminalClose" type="button" aria-label="Kapat">×</button>
+      </div>
+      <div class="term-chips" id="termChips">
+        <button type="button" class="term-chip" data-cmd="help">help</button>
+        <button type="button" class="term-chip" data-cmd="whoami">whoami</button>
+        <button type="button" class="term-chip" data-cmd="skills">skills</button>
+        <button type="button" class="term-chip" data-cmd="projects">projects</button>
+        <button type="button" class="term-chip" data-cmd="scan">scan</button>
+        <button type="button" class="term-chip" data-cmd="cv">cv</button>
+        <button type="button" class="term-chip" data-cmd="clear">clear</button>
+      </div>
+      <div class="term-body" id="termOutput" tabindex="0"></div>
+      <form class="term-input-row" id="termForm" autocomplete="off">
+        <span class="term-prompt" aria-hidden="true">keremcan@lab:~$</span>
+        <input class="term-input" id="termInput" type="text" placeholder="Komut yazın (ör: help, scan, open kartist)..." spellcheck="false" />
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js?v=4.4"></script>
+  <script src="js/data.js?v=4.4"></script>
+  <script src="js/main.js?v=4.4"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

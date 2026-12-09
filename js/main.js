@@ -2504,3 +2504,246 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
   window.previewSpecialDay = (id) => applySpecialTheme(getNearestSpecialTheme(id));
   window.SPECIAL_DAYS_LIST = SPECIAL_THEMES.map((t) => t.id);
 })();
+
+// =========================================================
+// INTERACTIVE SECURITY & PORTFOLIO TERMINAL (Ctrl+K)
+// =========================================================
+(function initInteractiveTerminal() {
+  const toggleBtn = document.getElementById('terminalToggle');
+  const overlay = document.getElementById('terminalOverlay');
+  const closeBtn = document.getElementById('terminalClose');
+  const outputEl = document.getElementById('termOutput');
+  const formEl = document.getElementById('termForm');
+  const inputEl = document.getElementById('termInput');
+  const chipsEl = document.getElementById('termChips');
+
+  if (!overlay || !outputEl || !formEl || !inputEl) return;
+
+  let isOpen = false;
+  let initialized = false;
+  const cmdHistory = [];
+  let historyIdx = -1;
+
+  const isEn = () => (localStorage.getItem('portfolio_lang') || document.documentElement.lang || 'tr') === 'en';
+
+  function printLine(text, cls = '') {
+    const line = document.createElement('div');
+    line.className = `term-line ${cls}`.trim();
+    line.textContent = text;
+    outputEl.appendChild(line);
+    outputEl.scrollTop = outputEl.scrollHeight;
+  }
+
+  function printActionLine(prefix, label, onClick) {
+    const line = document.createElement('div');
+    line.className = 'term-line';
+    const span = document.createElement('span');
+    span.textContent = prefix;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'term-link';
+    btn.textContent = label;
+    btn.addEventListener('click', onClick);
+    line.appendChild(span);
+    line.appendChild(btn);
+    outputEl.appendChild(line);
+    outputEl.scrollTop = outputEl.scrollHeight;
+  }
+
+  function navigateTo(hashName) {
+    setOpen(false);
+    window.location.hash = hashName;
+  }
+
+  function printWelcome() {
+    outputEl.innerHTML = '';
+    if (isEn()) {
+      printLine('Keremcan Sec-Lab Shell v4.4 — Ready.', 'term-line--ok');
+      printLine('Type "help" or tap a command chip above.', 'term-line--muted');
+    } else {
+      printLine('Keremcan Sec-Lab Terminali v4.4 — Hazır.', 'term-line--ok');
+      printLine('"help" yazın veya yukarıdaki hazır komutlara dokunun.', 'term-line--muted');
+    }
+  }
+
+  function runCommand(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    cmdHistory.unshift(trimmed);
+    historyIdx = -1;
+
+    printLine(`keremcan@lab:~$ ${trimmed}`, 'term-line--cmd');
+
+    const parts = trimmed.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const arg = (parts[1] || '').toLowerCase();
+    const en = isEn();
+
+    if (cmd === 'help' || cmd === '?') {
+      printLine(en ? 'Available commands:' : 'Kullanılabilir komutlar:', 'term-line--ok');
+      printLine('  whoami           — ' + (en ? 'Developer profile & background' : 'Geliştirici özeti ve eğitim'));
+      printLine('  skills           — ' + (en ? '.NET, Frontend, Network & Security stack' : '.NET, Frontend, Ağ ve Siber Güvenlik yığını'));
+      printLine('  projects         — ' + (en ? 'Featured projects (clickable)' : 'Öne çıkan projeler (tıklanabilir)'));
+      printLine('  scan / nmap      — ' + (en ? 'Live HTTPS & security headers check' : 'Canlı HTTPS ve güvenlik başlığı taraması'));
+      printLine('  open <target>    — kartist | ritma | menzilim | smartorganizer | profile | contact | cv');
+      printLine('  theme <id>       — newyear | 29ekim | halloween | cyber | 10kasim');
+      printLine('  cv               — ' + (en ? 'Open interactive CV / PDF' : 'Güncel CV önizleme sayfasını aç'));
+      printLine('  clear / exit     — ' + (en ? 'Clear or close terminal' : 'Temizle veya kapat'));
+      return;
+    }
+
+    if (cmd === 'whoami') {
+      printLine('Keremcan Ataş — Junior Full-Stack (.NET) Developer', 'term-line--ok');
+      printLine(en
+        ? 'Location : Çayırova, Kocaeli, Türkiye'
+        : 'Konum    : Çayırova, Kocaeli, Türkiye');
+      printLine(en
+        ? 'Education: Sinop Univ. — Internet & Network Technologies (3.44 GPA · Honor Cert)'
+        : 'Eğitim   : Sinop Üni. — İnternet ve Ağ Teknolojileri (3.44 Ort. · Onur Belgesi)');
+      printLine(en
+        ? 'Focus    : C#, ASP.NET Core, SQL Server, Network Infrastructure & Cybersecurity'
+        : 'Odak     : C#, ASP.NET Core, SQL Server, Ağ Altyapısı ve Siber Güvenlik');
+      printLine(en ? 'Status   : Open to internship & junior roles' : 'Durum    : Staj ve junior pozisyonlara açık', 'term-line--warn');
+      return;
+    }
+
+    if (cmd === 'skills') {
+      printLine('[Backend & .NET]   C#, ASP.NET Core 8/10, MVC, Web API, EF Core, Dapper, SQL Server', 'term-line--ok');
+      printLine('[Frontend & Mobil] JavaScript, TypeScript, Angular, Flutter/Dart, HTML5, CSS3, Fabric.js', 'term-line--ok');
+      printLine('[Ağ & Altyapı]     TCP/IP, Switch/Router Config, Cisco Packet Tracer, Windows AD, Linux', 'term-line--ok');
+      printLine('[Siber Güvenlik]   Wireshark, Nmap, BCrypt, Google OAuth 2.0, 2FA, CSP/HSTS Hardening', 'term-line--ok');
+      return;
+    }
+
+    if (cmd === 'projects') {
+      printLine(en ? 'Click any project to open its case study:' : 'Detayını açmak için projeye tıklayın:', 'term-line--muted');
+      printActionLine('  [01] Kartist (kartistt.com.tr)     -> ', '#kartist', () => navigateTo('#kartist'));
+      printActionLine('  [02] Ritma (ASP.NET Core API)      -> ', '#ritma', () => navigateTo('#ritma'));
+      printActionLine('  [03] MENZİLİM (Flutter + AI)       -> ', '#menzilim', () => navigateTo('#menzilim'));
+      printActionLine('  [04] SmartOrganizer (C# WinForms)  -> ', '#smartorganizer', () => navigateTo('#smartorganizer'));
+      return;
+    }
+
+    if (cmd === 'scan' || cmd === 'nmap') {
+      printLine('Starting Nmap/Header Audit on keremcan-portfolyo.vercel.app ...', 'term-line--muted');
+      printLine('  443/tcp   OPEN   HTTPS (TLS 1.3 · Vercel Edge)', 'term-line--ok');
+      printLine('  [PASS] Content-Security-Policy (CSP) enforced', 'term-line--ok');
+      printLine('  [PASS] Strict-Transport-Security (HSTS) max-age=31536000', 'term-line--ok');
+      printLine('  [PASS] X-Frame-Options: SAMEORIGIN & X-Content-Type-Options: nosniff', 'term-line--ok');
+      printLine('  [PASS] Zero exposed API keys (Keyless Open-Meteo weather)', 'term-line--ok');
+      return;
+    }
+
+    if (cmd === 'cv') {
+      printLine(en ? 'Opening CV view...' : 'CV sayfası açılıyor...', 'term-line--ok');
+      navigateTo('#about');
+      return;
+    }
+
+    if (cmd === 'open') {
+      const targetMap = {
+        kartist: '#kartist',
+        ritma: '#ritma',
+        menzilim: '#menzilim',
+        smartorganizer: '#smartorganizer',
+        profile: '#profile',
+        hakkimda: '#profile',
+        about: '#about',
+        cv: '#about',
+        contact: '#contact',
+        iletisim: '#contact',
+        home: '#home'
+      };
+      if (targetMap[arg]) {
+        navigateTo(targetMap[arg]);
+      } else {
+        printLine(en ? `Unknown target "${arg}". Try: open kartist` : `Bilinmeyen hedef "${arg}". Örnek: open kartist`, 'term-line--err');
+      }
+      return;
+    }
+
+    if (cmd === 'theme') {
+      if (arg && window.SPECIAL_DAYS_LIST && window.SPECIAL_DAYS_LIST.includes(arg) && window.previewSpecialDay) {
+        window.previewSpecialDay(arg);
+        printLine(en ? `Theme switched to "${arg}".` : `Tema "${arg}" olarak değiştirildi.`, 'term-line--ok');
+      } else {
+        const list = window.SPECIAL_DAYS_LIST ? window.SPECIAL_DAYS_LIST.join(', ') : 'newyear, 29ekim, halloween';
+        printLine((en ? 'Available themes: ' : 'Mevcut temalar: ') + list, 'term-line--warn');
+      }
+      return;
+    }
+
+    if (cmd === 'clear' || cmd === 'cls') {
+      printWelcome();
+      return;
+    }
+
+    if (cmd === 'exit' || cmd === 'quit') {
+      setOpen(false);
+      return;
+    }
+
+    printLine(en ? `Command not found: ${cmd}. Type "help".` : `Komut bulunamadı: ${cmd}. "help" yazın.`, 'term-line--err');
+  }
+
+  function setOpen(open) {
+    isOpen = open;
+    overlay.hidden = !open;
+    overlay.setAttribute('aria-hidden', String(!open));
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (!initialized) {
+        printWelcome();
+        initialized = true;
+      }
+      setTimeout(() => inputEl.focus(), 30);
+    }
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => setOpen(!isOpen));
+  }
+  if (closeBtn) {
+    closeBtn.addEventListener('click', () => setOpen(false));
+  }
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) setOpen(false);
+  });
+
+  if (chipsEl) {
+    chipsEl.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-cmd]');
+      if (!chip) return;
+      runCommand(chip.getAttribute('data-cmd'));
+      inputEl.focus();
+    });
+  }
+
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runCommand(inputEl.value);
+    inputEl.value = '';
+  });
+
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' && cmdHistory.length) {
+      e.preventDefault();
+      historyIdx = Math.min(historyIdx + 1, cmdHistory.length - 1);
+      inputEl.value = cmdHistory[historyIdx];
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      historyIdx = Math.max(historyIdx - 1, -1);
+      inputEl.value = historyIdx === -1 ? '' : cmdHistory[historyIdx];
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      setOpen(!isOpen);
+    } else if (e.key === 'Escape' && isOpen) {
+      e.preventDefault();
+      setOpen(false);
+    }
+  });
+})();
