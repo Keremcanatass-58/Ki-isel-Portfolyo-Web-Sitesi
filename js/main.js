@@ -327,12 +327,14 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
 
       const achievements = isTr
         ? [
+            { badge: 'Hugging Face · 13.12.2026', title: 'Fundamentals of Agents (Unit 1: Foundations of Agents)', org: 'Hugging Face Agents Course · Sertifika', link: 'assets/certs/huggingface-fundamentals-of-agents.webp' },
             { badge: 'BTK Akademi · 18.12.2025', title: 'ASP.NET Core MVC', org: 'Bilgi Teknolojileri ve İletişim Kurumu · No: BozfxvMalM' },
             { badge: 'BTK Akademi · 17.09.2026', title: 'Yapay Zekâ ile Web ve Mobil Uygulama Geliştirme', org: 'Bilgi Teknolojileri ve İletişim Kurumu · No: WzqkFkOjndJ' },
             { badge: 'Akademik', title: 'Onur Belgesi (3.44 / 4.00 GNO)', org: 'Sinop Üniversitesi — İnternet ve Ağ Teknolojileri' },
             { badge: 'Saha Deneyimi', title: 'Kurumsal Ağ & Sistem Odası Kurulumu', org: 'Efe Endüstriyel Soğutma Sanayi A.Ş.' }
           ]
         : [
+            { badge: 'Hugging Face · Dec 13, 2026', title: 'Fundamentals of Agents (Unit 1: Foundations of Agents)', org: 'Hugging Face Agents Course · Certificate of Achievement', link: 'assets/certs/huggingface-fundamentals-of-agents.webp' },
             { badge: 'BTK Akademi · Dec 18, 2025', title: 'ASP.NET Core MVC', org: 'Information & Communication Technologies Authority · ID: BozfxvMalM' },
             { badge: 'BTK Akademi · Sep 17, 2026', title: 'Web & Mobile App Development with AI', org: 'Information & Communication Technologies Authority · ID: WzqkFkOjndJ' },
             { badge: 'Academic', title: 'Honor Roll (3.44 / 4.00 GPA)', org: 'Sinop University — Internet & Network Technologies' },
@@ -451,6 +453,7 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
                   <span class="profile-cert-badge">${item.badge}</span>
                   <h3>${item.title}</h3>
                   <p>${item.org}</p>
+                  ${item.link ? `<a class="term-link" href="${item.link}" target="_blank" rel="noreferrer" style="display:inline-block;margin-top:8px;font-size:0.78rem;">${isTr ? 'Sertifikayı Gör ↗' : 'View Certificate ↗'}</a>` : ''}
                 </article>
               `).join('')}
             </div>
