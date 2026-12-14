@@ -9,7 +9,7 @@ window.PORTFOLIO_DATA = {
       year: '2026',
       accent: '#6366f1',
       tags: ['ASP.NET Core 8', 'SignalR', 'Fabric.js', 'SQL Server', 'AI'],
-      liveUrl: 'https://kartistt.com.tr',
+      liveUrl: 'https://github.com/Keremcanatass-58/Kartist-Editor',
       repoUrl: 'https://github.com/Keremcanatass-58',
       tr: {
         title: 'Kartist — Yapay Zekâ Destekli Tasarım Stüdyosu',
