@@ -70,7 +70,7 @@ window.PORTFOLIO_DATA = {
       year: '2026',
       accent: '#10b981',
       tags: ['C#', 'ASP.NET Core', '.NET 10', 'Entity Framework Core', 'SQL Server'],
-      liveUrl: 'https://github.com/Keremcanatass-58/ritma',
+      liveUrl: 'http://ritma-6vxd.onrender.com/index.html',
       repoUrl: 'https://github.com/Keremcanatass-58/ritma',
       tr: {
         title: 'Ritma — Randevu ve İşletme Yönetim Platformu',
