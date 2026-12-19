@@ -667,12 +667,15 @@ window.va = window.va || function () { (window.vaq = window.vaq || []).push(argu
       inner.innerHTML = `
         <div class="cv-page" id="cvSheet">
           <div class="cv-sheet">
-            <img class="cv-sheet__img" src="assets/cv/cv-page.png?v=3.1" alt="Keremcan Ataş CV" decoding="async" />
+            <img class="cv-sheet__img" src="assets/cv/cv-page-1.png?v=5.0" alt="Keremcan Ataş CV - Sayfa 1" decoding="async" />
+          </div>
+          <div class="cv-sheet" style="margin-top: 20px;">
+            <img class="cv-sheet__img" src="assets/cv/cv-page-2.png?v=5.0" alt="Keremcan Ataş CV - Sayfa 2" loading="lazy" decoding="async" />
           </div>
 
           <div class="case-actions cv-actions">
-            <a class="case-btn case-btn--primary" href="assets/cv/Keremcan_Atas_CV.pdf?v=3.1" download="Keremcan_Atas_CV.pdf">${isTr ? 'PDF İndir ↓' : 'Download PDF ↓'}</a>
-            <a class="case-btn case-btn--ghost" href="assets/cv/Keremcan_Atas_CV.pdf?v=3.1" target="_blank" rel="noreferrer">${isTr ? 'PDF Aç →' : 'Open PDF →'}</a>
+            <a class="case-btn case-btn--primary" href="assets/cv/Keremcan_Atas_CV.pdf?v=5.0" download="Keremcan_Atas_CV.pdf">${isTr ? 'PDF İndir ↓' : 'Download PDF ↓'}</a>
+            <a class="case-btn case-btn--ghost" href="assets/cv/Keremcan_Atas_CV.pdf?v=5.0" target="_blank" rel="noreferrer">${isTr ? 'PDF Aç →' : 'Open PDF →'}</a>
           </div>
         </div>
       `;
